@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d03edcb053ae0754457357af290c3fb93ca24b5792b2497ce4f4474142919227",
-      "source": {
-        "revision": "b04118383a1337d3a905df128bb4e6d3b50878ff",
-        "path": "README.md",
-        "sha256": "88fd89db9e7deac1ec408f7488fe90dab50f75ad38c768e32c63e17dea8c2548",
-        "authors": [
-          "Philip Weiss"
-        ],
-        "locator": "Philip Weiss, MathOverflow 516850, first revision, November 12, 2026, final paragraph and displayed counts after the second horizontal rule, with the original question.",
-        "prior_credit": "Philip Weiss reported the census. Ming-Chih Kao later reported matching counts and published the graphs."
-      },
       "reading": {
         "en": {
           "statement": "For a finite simple undirected graph $G$, a spanning subgraph keeps every vertex and chooses any subset of the edges. Let $s(G)$ count all such choices and $c(G)$ count those that give a connected graph. Distinct edge subsets count separately.\n\nLet $h(n)$ count isomorphism classes of graphs $G$ on $n$ vertices such that $2c(G)=s(G)$. Then\n$$ (h(1),\\ldots,h(10))=(0,1,1,0,0,0,1,1,2,12). $$",
@@ -35,7 +23,43 @@
           "title": "十阶以内恰有一半生成子图连通的图的同构类数",
           "value": "这一计数覆盖每一阶全部无向简单图的同构类，也包括没有实例的阶数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The range starts at one and ends at ten. An empty indexing type forces absence via the coverage condition.",
+        "correspondence": {
+          "conclusion": "Let $h(n)$ count isomorphism classes of graphs $G$ on $n$ vertices such that $2c(G)=s(G)$. Then\n$$ (h(1),\\ldots,h(10))=(0,1,1,0,0,0,1,1,2,12). $$",
+          "correspondence": "One representative for each index satisfies the half condition. Distinct indices cannot be isomorphic, and every qualifying graph is isomorphic to a representative. An index in the list denotes the next positive order.",
+          "definitions": "Finite simple undirected graphs on one fixed vertex type at a time. Subgraphs are ordered by edge inclusion on that type. The counts are finite set cardinalities.",
+          "hypotheses": "All positive orders in the stated range and arbitrary simple graphs of that order.",
+          "reviewer": "site-review-4LYt2d94K032lb5SuPco0_7xcOBPep0ewN7j5RhykC0",
+          "scope": "The range starts at one and ends at ten. An empty indexing type forces absence via the coverage condition.",
+          "source_statement": "For a finite simple undirected graph $G$, a spanning subgraph keeps every vertex and chooses any subset of the edges. Let $s(G)$ count all such choices and $c(G)$ count those that give a connected graph. Distinct edge subsets count separately.\n\nLet $h(n)$ count isomorphism classes of graphs $G$ on $n$ vertices such that $2c(G)=s(G)$. Then\n$$ (h(1),\\ldots,h(10))=(0,1,1,0,0,0,1,1,2,12). $$"
+        },
+        "dependencies": "Finite set cardinality, the simple graph order, connectivity and adjacency under a bijection.",
+        "domains": "Finite simple undirected graphs on one fixed vertex type at a time. Subgraphs are ordered by edge inclusion on that type. The counts are finite set cardinalities.",
+        "evidence": {
+          "audit_sha256": "d4d70e86f93fe0be9a754c43e5733e3575e68c70c8e1891ce37361141f54e7ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3e971232559f0de49de4ceaef0b2f85a0393aa39b7f14b5189930bf299a6a4ca"
+        },
+        "nonvacuity": "The graph with two vertices and one edge has exactly one connected spanning subgraph out of two. Every explicit edge list defines an undirected graph by symmetrization.",
+        "preparer": "site-publication-b04118383a1337d3a905df128bb4e6d3b50878ff",
+        "reviewer": "site-review-4LYt2d94K032lb5SuPco0_7xcOBPep0ewN7j5RhykC0",
+        "source_sha256": "88fd89db9e7deac1ec408f7488fe90dab50f75ad38c768e32c63e17dea8c2548",
+        "target_digest": "d03edcb053ae0754457357af290c3fb93ca24b5792b2497ce4f4474142919227"
+      },
+      "source": {
+        "authors": [
+          "Philip Weiss"
+        ],
+        "locator": "Philip Weiss, MathOverflow 516850, first revision, November 12, 2026, final paragraph and displayed counts after the second horizontal rule, with the original question.",
+        "path": "README.md",
+        "prior_credit": "Philip Weiss reported the census. Ming-Chih Kao later reported matching counts and published the graphs.",
+        "revision": "b04118383a1337d3a905df128bb4e6d3b50878ff",
+        "sha256": "88fd89db9e7deac1ec408f7488fe90dab50f75ad38c768e32c63e17dea8c2548"
+      },
+      "state": "ready",
+      "target_digest": "d03edcb053ae0754457357af290c3fb93ca24b5792b2497ce4f4474142919227"
     }
   }
 }
