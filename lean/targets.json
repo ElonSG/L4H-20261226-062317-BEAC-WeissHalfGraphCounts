@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-062317-BEAC-WeissHalfGraphCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d03edcb053ae0754457357af290c3fb93ca24b5792b2497ce4f4474142919227",
+      "source": {
+        "revision": "b04118383a1337d3a905df128bb4e6d3b50878ff",
+        "path": "README.md",
+        "sha256": "88fd89db9e7deac1ec408f7488fe90dab50f75ad38c768e32c63e17dea8c2548",
+        "authors": [
+          "Philip Weiss"
+        ],
+        "locator": "Philip Weiss, MathOverflow 516850, first revision, November 12, 2026, final paragraph and displayed counts after the second horizontal rule, with the original question.",
+        "prior_credit": "Philip Weiss reported the census. Ming-Chih Kao later reported matching counts and published the graphs."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a finite simple undirected graph $G$, a spanning subgraph keeps every vertex and chooses any subset of the edges. Let $s(G)$ count all such choices and $c(G)$ count those that give a connected graph. Distinct edge subsets count separately.\n\nLet $h(n)$ count isomorphism classes of graphs $G$ on $n$ vertices such that $2c(G)=s(G)$. Then\n$$ (h(1),\\ldots,h(10))=(0,1,1,0,0,0,1,1,2,12). $$",
+          "title": "Counting graphs with half of their spanning subgraphs connected through order ten",
+          "value": "The census includes all simple graphs of each order up to isomorphism, including the orders with no examples."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限无向简单图。生成子图保留全部顶点，边集取原边集的任意子集。记所有选法数为 $s(G)$，其中得到连通图的选法数为 $c(G)$。不同边集分别计数。\n\n设 $h(n)$ 为满足 $2c(G)=s(G)$ 的 $n$ 阶图 $G$ 的同构类数。则\n$$ (h(1),\\ldots,h(10))=(0,1,1,0,0,0,1,1,2,12). $$",
+          "title": "十阶以内恰有一半生成子图连通的图的同构类数",
+          "value": "这一计数覆盖每一阶全部无向简单图的同构类，也包括没有实例的阶数。"
+        }
+      }
+    }
+  }
 }
