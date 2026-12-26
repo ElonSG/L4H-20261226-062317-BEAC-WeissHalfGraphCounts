@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-vertex graph is permitted and has no edges. A zero-vertex graph cannot affect infinitude.",
+      "clause": "simple",
+      "conclusion": "The answer therefore concerns finite simple undirected graphs at the stated orders.",
+      "definitions": "SimpleGraph adjacency is symmetric and irreflexive. It cannot represent parallel edges.",
+      "dependencies": "SimpleGraph and Fin give the graph carrier and exact notion of adjacency.",
+      "hypotheses": "A natural number fixes the number of vertices, with each vertex labeled by an element of Fin n.",
+      "nonvacuity": "A single edge on two vertices is an eligible simple graph.",
+      "quantifiers": "The arbitrary graph variables range over every simple graph on the finite vertex labels.",
+      "scope_and_credit": "This is the domain of Philip Weiss's MathOverflow question and its printed examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty edge subset and full edge subset are both included in the total.",
+      "clause": "spanning",
+      "conclusion": "The count includes one graph for every retained subset of the original unordered edges.",
+      "definitions": "Graph order H ≤ G means that every edge in H is an edge in G.",
+      "dependencies": "An undirected graph is determined by its unordered edge set, so there are two choices per edge.",
+      "hypotheses": "The vertex set is fixed, including vertices isolated by the edge deletions.",
+      "nonvacuity": "The one-edge graph has a spanning graph with the edge and a spanning graph without it.",
+      "quantifiers": "The collection ranges over all graphs on the same finite vertex set whose adjacencies occur in G.",
+      "scope_and_credit": "The inclusion relation encodes Weiss's phrase spanning subgraph without changing the vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edgeless one-vertex graph is connected, while deleting the only edge of a two-vertex graph disconnects it.",
+      "clause": "connected",
+      "conclusion": "The cardinality counts precisely the connected spanning subgraphs.",
+      "definitions": "Mathlib Connected requires a nonempty vertex set with a walk joining each pair of vertices.",
+      "dependencies": "The sets being counted are finite. Nat-valued set cardinality therefore gives their literal sizes.",
+      "hypotheses": "Each counted graph still has the original vertices and only edges retained from G.",
+      "nonvacuity": "All four connecting subgraphs of the triangle can be listed as three paths and the triangle itself.",
+      "quantifiers": "The connected count ranges over the same subgraphs with an additional connectedness condition.",
+      "scope_and_credit": "This is Weiss's connected spanning count and agrees with the edge-subset convention in the later literature.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For no edges the total is one, so twice an integer can never equal it. This avoids a truncated exponent at zero.",
+      "clause": "half",
+      "conclusion": "Equality says precisely that the fraction of connecting choices is one half.",
+      "definitions": "It compares twice the number of connected spanning subgraphs with the total spanning count.",
+      "dependencies": "Integer cardinalities and the edge-set bijection give the exact probability comparison without rounding.",
+      "hypotheses": "The total is the positive power of two obtained by freely retaining each edge.",
+      "nonvacuity": "The single edge contributes one connecting choice out of two and satisfies the equation.",
+      "quantifiers": "The equation is applied to each graph at the order being compared.",
+      "scope_and_credit": "The equation formalizes the ratio in the opening question and in the reported counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Relabeling the single-edge graph gives the same isomorphism class.",
+      "clause": "relabel",
+      "conclusion": "The equivalence relation is graph isomorphism, not equality of labeled graphs.",
+      "definitions": "The bijection preserves and reflects adjacency for every pair of labels.",
+      "dependencies": "Mathlib finite equivalences supply all label permutations.",
+      "hypotheses": "Both graphs already have the same number of vertices because their carriers are both Fin n.",
+      "nonvacuity": "The triangle and the three-vertex path have different edge counts and cannot be isomorphic.",
+      "quantifiers": "The comparison quantifies over one bijection of the full vertex set for each pair of graph representatives.",
+      "scope_and_credit": "The source explicitly counts the examples up to isomorphism.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero count there are no representatives and the statement can only hold when no example exists.",
+      "clause": "classes",
+      "conclusion": "The witness family provides exactly k distinct isomorphism classes once coverage is added.",
+      "definitions": "Each representative satisfies weissHalf and every isomorphic pair of representatives has equal indices.",
+      "dependencies": "The finite index type and two-way adjacency-preserving relation implement exact class counts.",
+      "hypotheses": "The claim checks both membership and distinctness, including when k is zero.",
+      "nonvacuity": "At order three the triangle supplies a representative and direct exhaustive checks exclude the path.",
+      "quantifiers": "At each size k, there is a list of k representatives indexed by Fin k.",
+      "scope_and_credit": "This is the row-count interpretation of Weiss's final displayed sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If no representative exists, then any eligible graph would contradict the coverage clause.",
+      "clause": "coverage",
+      "conclusion": "Together with distinctness, the universal condition proves that the census is exhaustive.",
+      "definitions": "Matching means isomorphism through a bijection rather than equality of edge lists.",
+      "dependencies": "The independent bounded computation and the later published exhaustive census are separate evidence from this proof obligation.",
+      "hypotheses": "No graph is left out by an additional connectedness or minimum-degree screening condition in the Lean target.",
+      "nonvacuity": "I exhausted all 853 connected isomorphism classes of order seven and found one half graph. Disconnected graphs cannot qualify.",
+      "quantifiers": "Every simple graph of the given order satisfying the ratio is required to match a selected representative.",
+      "scope_and_credit": "This encodes the pruned exhaustive search reported in the original closing paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries at orders one, four, five and six express exclusion, not a missing dataset.",
+      "clause": "numbers",
+      "conclusion": "The stated census matches the original sequence entry for entry.",
+      "definitions": "The target list is zero, one, one, zero, zero, zero, one, one, two and twelve.",
+      "dependencies": "Orders through seven were exhausted independently. For eight through ten I checked the published candidates and read the cited census.",
+      "hypotheses": "Every value counts classes with the same exact half equation and the same vertex-order convention.",
+      "nonvacuity": "I verified all seventeen listed positive witnesses by exact counts and checked distinctness within each order.",
+      "quantifiers": "One fixed numerical claim is made for each of the ten supplied entries.",
+      "scope_and_credit": "The numbers come from Weiss's first revision and are also reported by the later checked work.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order ten is included, and neither zero nor eleven is required.",
+      "clause": "orders",
+      "conclusion": "The scope is exactly orders one through ten, each used one time.",
+      "definitions": "Fin of the list length binds valid indices and counts.get reads the corresponding entry.",
+      "dependencies": "Natural arithmetic, finite indexing and the explicitly written list determine all ten scopes.",
+      "hypotheses": "The first entry therefore belongs to order one. No zeroth order is silently inserted.",
+      "nonvacuity": "The zero count at order one and one count at order two agree with the independently enumerated smallest graphs.",
+      "quantifiers": "The universal index ranges from zero through nine, then one is added to obtain the actual order.",
+      "scope_and_credit": "The endpoint orders match the source phrase n equals one through ten.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3e971232559f0de49de4ceaef0b2f85a0393aa39b7f14b5189930bf299a6a4ca",
+  "repository": "lean4human/L4H-20261226-062317-BEAC-WeissHalfGraphCounts",
+  "reviewer_operation": "site-review-4LYt2d94K032lb5SuPco0_7xcOBPep0ewN7j5RhykC0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The census asks for both coverage and pairwise nonisomorphism with the specified counts. I independently exhausted every connected isomorphism class through order seven, and verified exact counts and pairwise distinction for the published candidates through order ten. The exclusions at orders eight through ten rely on the original and the later reported exhaustive census, rather than on my candidate list check. The finite classification would certify all classes in the range, including negative orders and uniqueness where only one class is asserted.",
+  "source_digest": "88fd89db9e7deac1ec408f7488fe90dab50f75ad38c768e32c63e17dea8c2548",
+  "target_id": "proposition"
+}
