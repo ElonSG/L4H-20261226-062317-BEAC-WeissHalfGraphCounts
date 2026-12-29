@@ -1,0 +1,18 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compile Target
+Compile WeissCensusBasics
+'weiss_spanning_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weiss_half_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weiss_connected_spanning_mem_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissExecutableCount
+'WeissExecutableCount.connectedCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.all_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissExecutableSmall
+'WeissExecutableCount.order_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.order_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker WeissExecutableSmall exit 0
+./Target.lean: OK
+./WeissCensusBasics.lean: OK
+./WeissExecutableCount.lean: OK
+./WeissExecutableSmall.lean: OK

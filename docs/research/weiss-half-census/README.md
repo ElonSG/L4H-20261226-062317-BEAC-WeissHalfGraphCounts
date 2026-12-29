@@ -29,3 +29,24 @@ SHA-256 of the pinned graph6 input is d3da73cac95a9843d998dcf930a23fdbc7d014cbef
 Two further Lean modules verify the combinatorial coverage used by the generator. Removing the final vertex and recording its neighborhood reconstructs every labeled graph, and an isomorphism of the smaller graphs transports that neighborhood to an isomorphism of the extensions. Relabeling also preserves the two frozen spanning counts. Compile WeissVertexExtension.lean and WeissIsomorphism.lean using the same frozen Target.lean and environment. Both passed leanchecker.
 
 WeissSmallOrders.lean proves the exact frozen class counts for orders one and two, using the frozen spanning predicate and WeissCensusBasics.lean. The two declarations passed kernel replay.
+
+WeissExecutableCount.lean proves that enumerating all subsets of the edge set and filtering for connected graphs computes the frozen connected-spanning count. It also proves that the Boolean half test is equivalent to the frozen predicate and that every simple graph on the labeled vertex set arises from the enumerated edge sets.
+
+WeissExecutableSmall.lean applies this equivalence to all edge sets on three and four vertices. At order three the triangle is the unique qualifying graph. At order four no graphs qualify. Lean's kernel evaluates both finite enumerations. The two declarations and the earlier modules establish the exact counts through four vertices.
+
+Reproduce this check in the pinned Lean 4.35.0 environment of the topic. Put the frozen Target.lean and the three census modules WeissCensusBasics.lean, WeissExecutableCount.lean and WeissExecutableSmall.lean in one working directory. From the Lean environment, run the following command with that directory's absolute path in `proof_dir`.
+
+```sh
+lake env sh -ec '
+  cd "$1"
+  export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
+  for module in Target WeissCensusBasics WeissExecutableCount WeissExecutableSmall
+  do
+    lean --trust=0 -j1 -DmaxHeartbeats=1800000 -DmaxRecDepth=4096 \
+      -DwarningAsError=true -o "$module.olean" "$module.lean"
+  done
+  leanchecker WeissExecutableSmall
+' sh "$proof_dir"
+```
+
+Strict compilation and kernel replay both returned zero. Orders five through ten remain to be certified in Lean. Codex (GPT-6) developed the executable counting equivalence and the two new census proofs.
