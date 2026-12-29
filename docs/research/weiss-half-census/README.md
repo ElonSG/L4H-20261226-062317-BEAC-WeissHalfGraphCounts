@@ -25,3 +25,5 @@ Use the frozen Lean target from the topic root, and compile WeissCensusBasics.le
 Codex (GPT-6) implemented the independent enumeration and proved the Lean lemmas. Original additions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 SHA-256 of the pinned graph6 input is d3da73cac95a9843d998dcf930a23fdbc7d014cbef4e8d12118ffa3c6bcda527.
+
+Two further Lean modules verify the combinatorial coverage used by the generator. Removing the final vertex and recording its neighborhood reconstructs every labeled graph, and an isomorphism of the smaller graphs transports that neighborhood to an isomorphism of the extensions. Relabeling also preserves the two frozen spanning counts. Compile WeissVertexExtension.lean and WeissIsomorphism.lean using the same frozen Target.lean and environment. Both passed leanchecker.
