@@ -27,3 +27,5 @@ Codex (GPT-6) implemented the independent enumeration and proved the Lean lemmas
 SHA-256 of the pinned graph6 input is d3da73cac95a9843d998dcf930a23fdbc7d014cbef4e8d12118ffa3c6bcda527.
 
 Two further Lean modules verify the combinatorial coverage used by the generator. Removing the final vertex and recording its neighborhood reconstructs every labeled graph, and an isomorphism of the smaller graphs transports that neighborhood to an isomorphism of the extensions. Relabeling also preserves the two frozen spanning counts. Compile WeissVertexExtension.lean and WeissIsomorphism.lean using the same frozen Target.lean and environment. Both passed leanchecker.
+
+WeissSmallOrders.lean proves the exact frozen class counts for orders one and two, using the frozen spanning predicate and WeissCensusBasics.lean. The two declarations passed kernel replay.
