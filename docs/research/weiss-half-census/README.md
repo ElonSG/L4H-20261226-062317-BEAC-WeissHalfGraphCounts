@@ -49,4 +49,16 @@ lake env sh -ec '
 ' sh "$proof_dir"
 ```
 
-Strict compilation and kernel replay both returned zero. Orders five through ten remain to be certified in Lean. Codex (GPT-6) developed the executable counting equivalence and the two new census proofs.
+Strict compilation and kernel replay both returned zero. Codex (GPT-6) developed the executable counting equivalence and the two new census proofs.
+
+WeissLayersFive.lean proves that there are no qualifying graphs on five vertices. From the eleven four-vertex representatives it checks all 176 extensions by a new vertex, one for each possible neighborhood. Each certificate row supplies a vertex permutation to one of 34 five-vertex candidates. The checker proves that each map is a bijection and preserves adjacency. The coverage theorem then transports every five-vertex graph to a candidate, and the kernel checks that each candidate fails the half-connected test. The argument needs coverage even if a candidate repeats.
+
+For the five-vertex replay put the frozen Target.lean and the required modules in one directory. Use the same Lean environment and replay command above with this module order, and run `leanchecker WeissLayersFive` at the end.
+
+```text
+Target WeissCensusBasics WeissExecutableCount WeissExecutableSmall
+WeissIsomorphism WeissVertexExtension WeissIsoCompute WeissFastConnectivity
+WeissExtensionCertificate WeissLayersFive
+```
+
+The clean compilation and kernel check returned zero. The exact Rust census covers orders six through ten, where the Lean certificates remain in progress. Codex (GPT-6) developed and checked the new vertex-extension certificates and connectivity proof.
