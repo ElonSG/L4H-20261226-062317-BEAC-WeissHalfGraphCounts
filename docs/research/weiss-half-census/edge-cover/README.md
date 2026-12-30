@@ -54,6 +54,12 @@ Lean evaluates the connected spanning edge-set count only for these six isomorph
 
 The checked theorem `connected_count_le_partition_cut_product` requires a selected crossing edge for every nonempty subset of each block. The test is equivalent to requiring every selected internal component to meet a selected boundary edge. The squared local factor for a triangle with one boundary edge at each vertex falls from 247 to 220. The accompanying note gives the comparison with all-terminal network-reliability splitting and a checked four-cycle example for its shared-vertex test. [Cut bound and source comparison](cut-bound-note.md)
 
+## Maximum degree four and block merging
+
+For maximum degree at most four, Lean proves `half_degree_at_most_four_order_le_thirteen`. The matching inequality rules out nonregular graphs of order at least fourteen. For the remaining regular cases, Tutte's theorem gives the needed matchings at orders fourteen through sixteen, and the greedy matching bound applies above sixteen. [Degree-four proof](maximum-degree-four.md)
+
+The checked merge inequality `block_cut_energy_coarsen_two_blocks` shows that merging two proper blocks can only reduce their contribution to the cut-product bound when the merged block is also proper. [Cut coarsening proof](cut-coarsening-note.md)
+
 ## Reproduce
 
 Use Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Run from the pinned topic's Lake environment.

@@ -40,3 +40,13 @@ WeissPartitionCuts
 WeissBoundaryComponents
 WeissTriangleCuts
 WeissBoundaryPartitionWitness
+WeissQuarticScaling
+WeissQuarticThresholds
+WeissQuarticMatching
+WeissQuarticNonregular
+WeissQuarticCutBudget
+WeissQuarticTutte
+WeissQuarticNearPerfect
+WeissSubgraphMatchingPairs
+WeissQuarticOrderBound
+WeissCutCoarsening
