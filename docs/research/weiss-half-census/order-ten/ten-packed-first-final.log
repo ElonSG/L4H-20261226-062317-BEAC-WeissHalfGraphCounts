@@ -1,0 +1,10 @@
+real 78.21
+user 3.42
+sys 61.63
+'WeissExecutableCount.tenHalf0' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 84.93
+user 10.88
+sys 54.51
+real 91.63
+user 8.35
+sys 68.44

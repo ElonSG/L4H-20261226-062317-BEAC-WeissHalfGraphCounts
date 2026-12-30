@@ -1,0 +1,27 @@
+Compile WeissTenPackedWitness1
+'WeissExecutableCount.tenHalf1' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 66.30
+user 10.02
+sys 43.16
+real 85.46
+user 7.47
+sys 62.49
+leanchecker WeissTenPackedWitness1 exit 0
+Compile WeissTenPackedWitness2
+'WeissExecutableCount.tenHalf2' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 51.68
+user 8.70
+sys 33.99
+real 64.77
+user 7.19
+sys 46.27
+leanchecker WeissTenPackedWitness2 exit 0
+Compile WeissTenAllPackedFinal
+'WeissExecutableCount.order_ten_twelve_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 43.33
+user 2.29
+sys 31.26
+real 55.21
+user 2.54
+sys 44.06
+leanchecker WeissTenAllPackedFinal exit 0
