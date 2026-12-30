@@ -1,0 +1,36 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Compile Target
+Compile WeissCensusBasics
+'weiss_spanning_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weiss_half_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weiss_connected_spanning_mem_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissExecutableCount
+'WeissExecutableCount.connectedCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.all_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissVertexComponents
+'WeissExecutableCount.component_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissRootComponentCount
+'WeissExecutableCount.component_count_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissRootRecursion
+'WeissExecutableCount.count_root_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.rootCount_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissMaskSubsets
+'WeissExecutableCount.pack_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.mask_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissMaskDP
+'WeissExecutableCount.cachedRootCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissEightExistence
+'WeissExecutableCount.cached_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.cached_GEjeno' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.order_eight_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker WeissEightExistence exit 0
+./Target.lean: OK
+./WeissCensusBasics.lean: OK
+./WeissEightExistence.lean: OK
+./WeissExecutableCount.lean: OK
+./WeissMaskDP.lean: OK
+./WeissMaskSubsets.lean: OK
+./WeissRootComponentCount.lean: OK
+./WeissRootRecursion.lean: OK
+./WeissVertexComponents.lean: OK

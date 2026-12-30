@@ -125,3 +125,36 @@ certificates and verified the coverage, branch count and final
 classification in Lean. The coordinating agent checked the frozen
 target and source hashes. The new sources and replay documentation are
 available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+### Eight-vertex existence and the cached count
+
+`WeissExecutableCount.order_eight_exists` verifies the eight-vertex
+witness `GEjeno` from Ming-Chih Kao's graph6 list. Its 16 edges yield
+32,768 connected spanning subgraphs out of 65,536. This is the
+existence part of the eight-vertex census. Uniqueness is in progress.
+
+The count partitions disconnected edge selections by the vertex set
+of the component containing the least vertex. For each proper root
+component, multiply its connected count by the total number of edge
+subsets on its complement. Subtract the sum from the total number
+of edge subsets on the whole set to find the connected count.
+`WeissMaskDP` stores each subset count once. Lean verifies that every
+lookup is correct and that the final value equals the frozen count.
+The triangle control gives four connected spanning subgraphs.
+
+In a fresh directory, keep the nine Lean files listed in
+`SHA256SUMS.eight-existence`, with the frozen topic source as
+`Target.lean`. Use the pinned Lean environment and the earlier
+replay's flags. Compile these modules in order and run
+`leanchecker WeissEightExistence`.
+
+```text
+Target WeissCensusBasics WeissExecutableCount WeissVertexComponents
+WeissRootComponentCount WeissRootRecursion WeissMaskSubsets WeissMaskDP
+WeissEightExistence
+```
+
+The nine-module cold replay exited zero. A Codex GPT-6 researcher
+formalized and replayed the recurrence and the witness. The coordinating
+agent checked the pinned inputs and the outgoing files.
+[Cold replay](eight-existence.cold.log)
