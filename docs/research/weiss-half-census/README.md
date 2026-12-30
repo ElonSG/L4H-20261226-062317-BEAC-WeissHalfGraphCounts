@@ -69,4 +69,59 @@ Extend the five-vertex build order by WeissSixCoverage, WeissHalfMonotone, Weiss
 
 WeissOrderSevenWitness.lean proves existence at order seven using Kao's graph6 row FUxuo. The graph has 13 edges and the connected spanning count is exactly 4,096 out of 8,192. Splitting by the inclusion of the three designated edges gives counts 198, 478, 466, 584, 454, 596, 608 and 712. The checker verifies each count and sums them. For this witness, compile Target, WeissCensusBasics, WeissExecutableCount, WeissExecutableSmall, WeissFastConnectivity, WeissCountSplit and WeissOrderSevenWitness, with the flags specified above. Run `leanchecker WeissOrderSevenWitness`, which returned zero.
 
-Lean certifies the exact class counts through order six and the existence of a qualifying graph at order seven. Uniqueness at order seven and the census upper bounds at orders eight through ten remain in progress. Codex (GPT-6) developed the six-vertex certificates, the split counter and the seven-vertex witness proof.
+### Complete seven-vertex classification
+
+Lean now certifies the frozen class counts for orders one through seven as
+`0, 0, 1, 0, 0, 0, 1`. The unique seven-vertex class is represented by
+Ming-Chih Kao's graph6 row `FUxuo`. Its 13 edges give 8,192 spanning
+subgraphs, of which 4,096 are connected.
+
+The 156 six-vertex representatives each have 64 possible neighborhoods
+for an added seventh vertex. The kernel checks an isomorphism for each
+of the 9,984 extensions to a member of the 1,044-entry candidate list.
+It then verifies exact connected-spanning counts for 47 graphs strictly
+below half and 33 strictly above. A containment certificate and
+monotonicity rule out 1,043 candidates. The remaining row is isomorphic
+to `FUxuo` via the vertex map `[0,1,2,6,5,4,3]`.
+
+The counter keeps component labels while branching on the inclusion of
+each edge. When its endpoints already have the same label, including
+it and omitting it have the same effect and the shared count is doubled.
+Lean proves the labels agree exactly for reachable vertices and the
+counter gives the frozen connected-spanning count. The final
+declaration is `WeissExecutableCount.order_seven : weissClasses 7 1`.
+The kernel replay exited zero. The Lean completeness checks for orders
+eight through ten are in progress.
+
+Use Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+In a fresh absolute `proof_dir`, place the modules and logs named in
+`SHA256SUMS.seven`, along with the manifest and the frozen
+`lean/targets/proposition/Target.lean` as `Target.lean`. From the topic's
+pinned Lean environment, run:
+
+```sh
+lake env sh -ec '
+  cd "$1"
+  LC_ALL=C shasum -a 256 -c SHA256SUMS.seven
+  export LEAN_PATH="$1${LEAN_PATH:+:$LEAN_PATH}"
+  for module in Target WeissCensusBasics WeissExecutableCount WeissExecutableSmall \
+    WeissIsomorphism WeissVertexExtension WeissIsoCompute WeissFastConnectivity \
+    WeissExtensionCertificate WeissLayersFive WeissSixCoverage WeissCountSplit \
+    WeissOrderSevenWitness WeissHalfMonotone WeissHalfBounds WeissLabelConnectivity \
+    WeissBranchCount WeissSevenBoundary WeissSevenFastWitness WeissSevenBoundaryData0 \
+    WeissSevenBoundaryData1 WeissSevenBoundaryData2 WeissSevenBoundaryData3 \
+    WeissSevenBoundaryData4 WeissSevenBoundaryData5 WeissSevenBoundaryData6 \
+    WeissSevenBoundaryData7 WeissSevenCoverage WeissSevenClassification
+  do
+    lean --trust=0 -j1 -DmaxHeartbeats=1800000 -DmaxRecDepth=4096 \
+      -DwarningAsError=true -o "$module.olean" "$module.lean"
+  done
+  leanchecker WeissSevenClassification
+' sh "$proof_dir"
+```
+
+A Codex GPT-6 research agent developed the extension and exclusion
+certificates and verified the coverage, branch count and final
+classification in Lean. The coordinating agent checked the frozen
+target and source hashes. The new sources and replay documentation are
+available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
