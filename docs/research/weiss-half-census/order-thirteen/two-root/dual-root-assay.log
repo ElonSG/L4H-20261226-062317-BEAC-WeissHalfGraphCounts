@@ -1,0 +1,4 @@
+triangle choices=8 connected=4 effective_merged=6 separated=2
+cycle4 choices=16 connected=5 effective_merged=8 separated=3
+two-independent-edges choices=4 connected=0 effective_merged=0 separated=0
+order=13 edges=31 connected=1073741824 effective_merged=1146063332 separated=72321508

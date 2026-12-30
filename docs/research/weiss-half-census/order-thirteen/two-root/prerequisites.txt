@@ -1,0 +1,6 @@
+../../../lean/targets/proposition/Target.lean
+WeissCensusBasics.lean
+WeissExecutableCount.lean
+WeissVertexComponents.lean
+order-eight/WeissRootComponentCount.lean
+order-nine-exact/WeissSubsetConvolution.lean

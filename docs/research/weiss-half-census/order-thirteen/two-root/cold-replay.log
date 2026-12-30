@@ -1,0 +1,37 @@
+WeissSubsetConvolutionAssoc.lean: OK
+WeissTwoRootComponents.lean: OK
+WeissTwoRootInverse.lean: OK
+dual-root-assay.rs: OK
+dual-root-assay.log: OK
+prerequisites.txt: OK
+prerequisites.sha256: OK
+replay.sh: OK
+../../../lean/targets/proposition/Target.lean: OK
+WeissCensusBasics.lean: OK
+WeissExecutableCount.lean: OK
+WeissVertexComponents.lean: OK
+order-eight/WeissRootComponentCount.lean: OK
+order-nine-exact/WeissSubsetConvolution.lean: OK
+Compile Target
+Compile WeissCensusBasics
+'weiss_spanning_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weiss_half_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'weiss_connected_spanning_mem_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissExecutableCount
+'WeissExecutableCount.connectedCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.half_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.all_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissVertexComponents
+'WeissExecutableCount.component_decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissRootComponentCount
+'WeissExecutableCount.component_count_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissSubsetConvolution
+'WeissExecutableCount.subsetConvolution_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissSubsetConvolutionAssoc
+Compile WeissTwoRootComponents
+'WeissExecutableCount.two_root_component_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compile WeissTwoRootInverse
+'WeissExecutableCount.two_root_convolution_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker WeissSubsetConvolutionAssoc exit 0
+leanchecker WeissTwoRootComponents exit 0
+leanchecker WeissTwoRootInverse exit 0

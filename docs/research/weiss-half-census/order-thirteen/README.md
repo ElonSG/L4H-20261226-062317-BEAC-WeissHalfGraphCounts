@@ -33,3 +33,5 @@ BEAC_ASSAY_SOURCE="$PWD/discovery-counts.rs" rustc --edition=2021 -D warnings -O
 ```
 
 Codex (GPT-6) found the witness, implemented the independent exact counts and checked the published literature. The original contributions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The two-root component identity has its own Lean proof. A Rust application computes the same count using an 11-vertex parent. The Lean certificate for this specific witness is still in progress. [Two-root formula and cold replay](two-root/README.md)
