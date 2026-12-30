@@ -1,0 +1,4 @@
+control order=3 choices=8 direct=4 partition=4
+control order=4 choices=16 direct=5 partition=5
+control order=4 choices=4 direct=0 partition=0
+graph6=LhcIIMPOGF{`^A order=13 mask=80170988662189263503973 edges=31 connected=1073741824 total=2147483648
