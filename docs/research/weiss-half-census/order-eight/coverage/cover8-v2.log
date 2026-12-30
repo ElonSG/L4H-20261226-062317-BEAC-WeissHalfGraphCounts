@@ -1,0 +1,8 @@
+'WeissExecutableCount.packedCover8' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 28.12
+user 12.39
+sys 15.69
+real 34.35
+user 12.05
+sys 22.19
+leanchecker WeissPackedCover8 exit 0

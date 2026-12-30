@@ -131,7 +131,8 @@ available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 `WeissExecutableCount.order_eight_exists` verifies the eight-vertex
 witness `GEjeno` from Ming-Chih Kao's graph6 list. Its 16 edges yield
 32,768 connected spanning subgraphs out of 65,536. This is the
-existence part of the eight-vertex census. Uniqueness is in progress.
+existence part of the eight-vertex census. The complete classification
+is proved in the following section.
 
 The count partitions disconnected edge selections by the vertex set
 of the component containing the least vertex. For each proper root
@@ -158,3 +159,29 @@ The nine-module cold replay exited zero. A Codex GPT-6 researcher
 formalized and replayed the recurrence and the witness. The coordinating
 agent checked the pinned inputs and the outgoing files.
 [Cold replay](eight-existence.cold.log)
+
+### Complete eight-vertex classification
+
+`WeissExecutableCount.order_eight : weissClasses 8 1` proves the
+unique isomorphism class at order eight. The covering certificate
+checks 133,632 vertex extensions, and the classification certificate
+checks all 12,346 candidate masks using 944 strict boundary counts
+and a verified isomorphism to the witness. The exact candidate and
+boundary data were generated independently. The witness is credited
+to Ming-Chih Kao's pinned list.
+
+All modules in the submitted dependency closure were strictly
+compiled, and `leanchecker WeissEightFinal` returned zero. A further
+independent full cold replay is in progress. Nine- and ten-vertex
+complete Lean classifications remain open.
+
+The accompanying package provides the checked sources, dependency
+hashes, pinned environment metadata, actual compilation logs and
+reproduction commands. A Codex GPT-6 research agent developed the
+classification and checked its dependency closure. The coordinating
+agent verified the admitted target and distribution hashes. Original
+contributions are available under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[Eight-vertex proof and replay](order-eight/WeissEight.md)
+· [Final kernel log](order-eight/exclusion/signed/eight-final.log).

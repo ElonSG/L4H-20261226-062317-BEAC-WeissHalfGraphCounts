@@ -1,0 +1,8 @@
+'WeissExecutableCount.order_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 17.90
+user 1.78
+sys 16.10
+real 24.37
+user 2.02
+sys 22.30
+leanchecker WeissEightFinal exit 0
