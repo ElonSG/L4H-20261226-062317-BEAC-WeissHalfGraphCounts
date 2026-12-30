@@ -37,7 +37,7 @@ lean --version
 git -C .lake/packages/mathlib rev-parse HEAD
 proof="$root/proof"
 earlier="$root/prerequisites"
-export LEAN_PATH="$proof:$proof/coverage:$proof/exclusion:$proof/exclusion/signed:$earlier${LEAN_PATH:+:$LEAN_PATH}"
+export LEAN_PATH="$proof/coverage:$proof/exclusion/signed:$proof/exclusion:$proof:$earlier${LEAN_PATH:+:$LEAN_PATH}"
 cd "$earlier"
 for m in Target WeissCensusBasics WeissExecutableCount WeissExecutableSmall WeissIsomorphism WeissVertexExtension WeissIsoCompute WeissFastConnectivity WeissExtensionCertificate WeissLayersFive WeissSixCoverage WeissHalfMonotone WeissHalfBounds WeissLabelConnectivity WeissBranchCount WeissSevenCoverage; do compile "$m"; done
 cd "$proof"

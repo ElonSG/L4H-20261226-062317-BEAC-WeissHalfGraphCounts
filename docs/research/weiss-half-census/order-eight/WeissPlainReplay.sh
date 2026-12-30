@@ -9,7 +9,7 @@ compile() {
 }
 
 here=$(pwd)
-export LEAN_PATH="$here:$here/coverage:$here/exclusion:$here/exclusion/signed${LEAN_PATH:+:$LEAN_PATH}"
+export LEAN_PATH="$here/coverage:$here/exclusion/signed:$here/exclusion:$here${LEAN_PATH:+:$LEAN_PATH}"
 for module in WeissVertexComponents WeissRootComponentCount WeissRootRecursion WeissMaskSubsets \
   WeissMaskDP WeissCompactCoverage WeissBitCoverage WeissPackedTargets8 WeissPackedRootDP \
   WeissFastCountTables WeissSubmaskEnum WeissFastSubmaskTables WeissEightClassification \

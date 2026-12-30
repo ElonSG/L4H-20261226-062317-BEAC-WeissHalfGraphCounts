@@ -9,3 +9,9 @@ The exclusion certificate first verifies 944 exact connected-spanning counts and
 The component recurrence is verified by partitioning edge subsets according to the vertex set of the component containing a chosen root. A connected choice on those vertices combines with an arbitrary choice on the complement. Every edge between the two sets is absent. The implementation caches the subset counts and, for large batches, verifies supplied count tables from proper submasks. The external generator only supplies masks, permutations and numeric inputs. Lean checks every input fact used by the conclusion. [Component partition](WeissRootComponentCount.lean) · [Cached calculation](WeissMaskDP.lean) · [Fast table check](WeissFastSubmaskTables.lean) · [Paged table check](WeissPagedTableCheck.lean)
 
 The run used Lean 4.35.0 at commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and Mathlib at `56a005855ea17e0b0958f73ec801ae140b0a1679`. Compile the seven-vertex proof dependencies first. Under the pinned `lake env`, set `LEAN_PATH` to include those compiled dependencies, change into this directory and run `sh WeissPlainReplay.sh`. The script compiles this package in dependency order with warnings treated as errors and calls `leanchecker WeissEightFinal`. The observed rehearsal compiled the independent batches in parallel. The sequential replay script expresses the same commands in dependency order. [Source hashes](source.sha256) · [Replay script](WeissPlainReplay.sh)
+
+The replay places nested directories before their parents in
+`LEAN_PATH`. Lean's kernel checker chooses the first matching
+directory when deriving a module name from an object path. With the
+previous order it looked for a prefixed module name and could not
+find `WeissPackedCover8` by its short name in a cold build.

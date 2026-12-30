@@ -1,0 +1,7 @@
+Lean 4.35.0, fixed eight-vertex proof object
+c37c63ba4780caed02e5fe4dc0fb1c4fd495ada382aee463c941249689cb2e84  WeissEightFinal.olean
+uncaught exception: Could not find any oleans for: WeissEightFinal
+Original path order exit 1
+c37c63ba4780caed02e5fe4dc0fb1c4fd495ada382aee463c941249689cb2e84  WeissEightFinal.olean
+replaying WeissEightFinal
+Corrected path order exit 0
