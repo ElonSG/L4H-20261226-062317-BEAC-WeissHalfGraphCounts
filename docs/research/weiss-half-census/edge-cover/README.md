@@ -44,6 +44,12 @@ When the graph has at least three vertices, each matched pair is a proper subset
 
 The finite two-support argument follows from Finner's general inequality by assigning each block weight $1/2$. Theorem 2.1 of Pelekis, Ramon and Wang states this version in terms of independent coordinates and a fractional matching. Each edge between blocks occurs in exactly two factors. [Pelekis, Ramon and Wang, Theorem 2.1](https://arxiv.org/pdf/1511.07204v1) · [Finner, 1992](https://doi.org/10.1214/aop/1176989534)
 
+## Structural proof for maximum degree three
+
+The checked theorem `WeissExecutableCount.half_subcubic_order_le_three` applies the matching bound to orders at least seven and treats orders four through six by degree profiles and relabeling. At order four, minimum degree two makes the complement a matching, with zero, one or two edges. At order five, the squared matching bound rules out three degree-two vertices. The remaining profile has one degree-two vertex, and its complement is $P_3 \sqcup K_2$. At order six, the matching bound rules out two degree-two vertices. A cubic graph on six vertices is $K_{3,3}$ if it has no triangle and a triangular prism otherwise.
+
+Lean evaluates the connected spanning edge-set count only for these six isomorphism types. The counts are 38 for $K_4$, 14 for $K_4-e$, 5 for $C_4$, 52 for the complement of $P_3 \sqcup K_2$, 205 for $K_{3,3}$ and 198 for the prism. The proof compares each count with the half condition. Its dependency list uses the verified counting recurrence and the graph isomorphism lemma. Kao's Theorem 2′ and catalogue already imply the order bound. [Kao, Theorem 2′](https://github.com/koolkao/half-connected-graphs/blob/b3377d297f48378a8538cb7d327803c33ad64bb6/NOTE.md#L114-L146) · [Kao, exact census](https://github.com/koolkao/half-connected-graphs/blob/b3377d297f48378a8538cb7d327803c33ad64bb6/NOTE.md#L193-L203)
+
 ## Reproduce
 
 Use Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Run from the pinned topic's Lake environment.

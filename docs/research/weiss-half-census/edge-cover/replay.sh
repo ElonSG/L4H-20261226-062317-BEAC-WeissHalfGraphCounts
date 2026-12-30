@@ -6,15 +6,16 @@ if [ "$#" -ne 1 ]; then
   exit 2
 fi
 topic=$(cd "$1" && pwd)
+census="$topic/docs/research/weiss-half-census"
 source_dir=$(pwd)
 scratch=$(mktemp -d "${TMPDIR:-/tmp}/weiss-matching.XXXXXX")
 printf 'Replay directory %s\n' "$scratch"
-cp "$topic/lean/targets/proposition/Target.lean" "$scratch/"
-cp "$topic/docs/research/weiss-half-census/WeissCensusBasics.lean" \
-  "$topic/docs/research/weiss-half-census/WeissExecutableCount.lean" "$scratch/"
 while IFS= read -r module; do
   case "$module" in
-    Target|WeissCensusBasics|WeissExecutableCount) ;;
+    Target) cp "$topic/lean/targets/proposition/Target.lean" "$scratch/" ;;
+    WeissCensusBasics|WeissExecutableCount|WeissIsomorphism|WeissVertexComponents|\
+    WeissRootComponentCount|WeissRootRecursion|WeissMaskSubsets|WeissMaskDP)
+      cp "$census/$module.lean" "$scratch/" ;;
     *) cp "$source_dir/$module.lean" "$scratch/" ;;
   esac
 done < modules.txt
