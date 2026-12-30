@@ -10,45 +10,53 @@ def nonisolationIndicator {E : Type*} [DecidableEq E] (T : Finset E) : ℝ≥0 :
 def mergeCoverFactor {E : Type*} [DecidableEq E] (left right T : Finset E) : ℝ≥0 :=
   1 + nonisolationIndicator (T ∩ left) * nonisolationIndicator (T ∩ right)
 
-theorem merge_cover_factor_sq_sum_le {E : Type*} [DecidableEq E]
-    (left right : Finset E) (hDisj : Disjoint left right)
-    (hLeft : left.card = 2) (hRight : right.card = 2) :
-    (∑ T ∈ (left ∪ right).powerset, mergeCoverFactor left right T ^ 2) ≤ 43 := by
+def mergeCoverSquaredBound (leftSize rightSize : ℕ) : ℕ :=
+  2^(leftSize + rightSize) + 3 * ((2^leftSize - 1) * (2^rightSize - 1))
+
+theorem merge_cover_factor_sq_sum_le_sizes {E : Type*} [DecidableEq E]
+    (left right : Finset E) (hDisj : Disjoint left right) :
+    (∑ T ∈ (left ∪ right).powerset, mergeCoverFactor left right T ^ 2) ≤
+      (mergeCoverSquaredBound left.card right.card : ℝ≥0) := by
   classical
   let all := (left ∪ right).powerset
   let meetings := all.filter fun T => (T ∩ left).Nonempty ∧ (T ∩ right).Nonempty
   let choices := (left.powerset.erase ∅) ×ˢ (right.powerset.erase ∅)
-  have hAll : all.card = 16 := by
-    rw [show all = (left ∪ right).powerset from rfl,Finset.card_powerset,
-      Finset.card_union_of_disjoint hDisj,hLeft,hRight]
-    decide
-  have hChoices : choices.card = 9 := by
-    simp [choices,Finset.card_erase_of_mem (Finset.empty_mem_powerset _),hLeft,hRight]
+  have hAll : all.card = 2^(left.card + right.card) := by
+    rw [show all = (left ∪ right).powerset from rfl, Finset.card_powerset,
+      Finset.card_union_of_disjoint hDisj]
+  have hChoices : choices.card = (2^left.card - 1) * (2^right.card - 1) := by
+    simp [choices, Finset.card_erase_of_mem (Finset.empty_mem_powerset _)]
   have hSubset : meetings ⊆ choices.image (fun pair => pair.1 ∪ pair.2) := by
     intro T hT
-    obtain ⟨hPow,hA,hB⟩ := Finset.mem_filter.mp hT
+    obtain ⟨hPow, hA, hB⟩ := Finset.mem_filter.mp hT
     have hInclude := Finset.mem_powerset.mp hPow
-    refine Finset.mem_image.mpr ⟨(T ∩ left,T ∩ right),Finset.mem_product.mpr ⟨?_,?_⟩,?_⟩
-    · exact Finset.mem_erase.mpr ⟨hA.ne_empty,Finset.mem_powerset.mpr Finset.inter_subset_right⟩
-    · exact Finset.mem_erase.mpr ⟨hB.ne_empty,Finset.mem_powerset.mpr Finset.inter_subset_right⟩
-    · rw [← Finset.inter_union_distrib_left,Finset.inter_eq_left.mpr hInclude]
-  have hUpper : meetings.card ≤ 9 := by
-    rw [← hChoices]
-    exact (Finset.card_le_card hSubset).trans Finset.card_image_le
-  have hUpperCast : (meetings.card : ℝ≥0) ≤ 9 := by exact_mod_cast hUpper
+    refine Finset.mem_image.mpr ⟨(T ∩ left, T ∩ right), Finset.mem_product.mpr ⟨?_, ?_⟩, ?_⟩
+    · exact Finset.mem_erase.mpr ⟨hA.ne_empty, Finset.mem_powerset.mpr Finset.inter_subset_right⟩
+    · exact Finset.mem_erase.mpr ⟨hB.ne_empty, Finset.mem_powerset.mpr Finset.inter_subset_right⟩
+    · rw [← Finset.inter_union_distrib_left, Finset.inter_eq_left.mpr hInclude]
+  have hUpper : (meetings.card : ℝ≥0) ≤ (choices.card : ℝ≥0) := by
+    exact_mod_cast (Finset.card_le_card hSubset).trans Finset.card_image_le
   have hTerm (T : Finset E) :
       mergeCoverFactor left right T ^ 2 =
         1 + 3 * (if (T ∩ left).Nonempty ∧ (T ∩ right).Nonempty then (1 : ℝ≥0) else 0) := by
     by_cases hA : (T ∩ left).Nonempty <;> by_cases hB : (T ∩ right).Nonempty <;>
-      norm_num [mergeCoverFactor,nonisolationIndicator,hA,hB]
+      norm_num [mergeCoverFactor, nonisolationIndicator, hA, hB]
   simp_rw [hTerm]
-  rw [Finset.sum_add_distrib,← Finset.mul_sum,Finset.sum_boole]
-  change (∑ _ ∈ all, (1 : ℝ≥0)) + 3*(meetings.card : ℝ≥0) ≤ 43
-  rw [Finset.sum_const, nsmul_one, hAll]
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_boole]
+  change (∑ _ ∈ all, (1 : ℝ≥0)) + 3 * (meetings.card : ℝ≥0) ≤ _
+  rw [Finset.sum_const, nsmul_one]
   calc
-    _ ≤ 16 + 3*(9 : ℝ≥0) := add_le_add_right
-      (mul_le_mul_of_nonneg_left hUpperCast (by norm_num)) 16
-    _ = 43 := by norm_num
+    _ ≤ (all.card : ℝ≥0) + 3 * (choices.card : ℝ≥0) :=
+      add_le_add_right (mul_le_mul_of_nonneg_left hUpper (by norm_num)) _
+    _ = _ := by rw [hAll, hChoices]; simp only [mergeCoverSquaredBound, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+
+theorem merge_cover_factor_sq_sum_le {E : Type*} [DecidableEq E]
+    (left right : Finset E) (hDisj : Disjoint left right)
+    (hLeft : left.card = 2) (hRight : right.card = 2) :
+    (∑ T ∈ (left ∪ right).powerset, mergeCoverFactor left right T ^ 2) ≤ 43 := by
+  have hSize : mergeCoverSquaredBound left.card right.card = 43 := by
+    norm_num [mergeCoverSquaredBound, hLeft, hRight]
+  simpa only [hSize, Nat.cast_ofNat] using merge_cover_factor_sq_sum_le_sizes left right hDisj
 
 def mergedBlocks {V E : Type*} [DecidableEq V] [DecidableEq E]
     (u v : V) (e : E) (blocks : V → Finset E) (w : V) : Finset E :=

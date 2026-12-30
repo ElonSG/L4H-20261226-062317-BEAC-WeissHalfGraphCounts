@@ -22,15 +22,31 @@ since \(3\cdot 7^9=121{,}060{,}821<134{,}217{,}728=8^9\). The checked degree-pro
 
 Choose an edge \(uv\). First sum over whether \(uv\) is selected. For each choice of the four other edges incident to \(u\) or \(v\), the new merged factor is \(1+I_uI_v\), where \(I_u,I_v\) indicate whether the two respective external edge sets meet the choice. There are nine external choices with both indicators one and seven with at least one zero. The sum of squares of the merged factor is \(9\cdot2^2+7=43\). Every remaining edge belongs to two distinct factors, since \(G\) is simple. The other eight factors each have squared sum seven. Thus the squared edge-cover count is at most \(43\cdot7^8=247{,}886{,}443\). A cubic graph on ten vertices has fifteen edges, and a half graph with fifteen edges has \(2^{14}\) connected spanning choices, whose square is \(2^{28}=268{,}435{,}456\). The reusable Lean lemma `merged_cover_product_bound` formalizes summing the chosen coordinate first and checks that every remaining coordinate still occurs in two factors. The resulting order bound is an alternative formal proof of a consequence of Kao’s stronger theorem.
 
+## Matching bound and the cases of seven and eight vertices
+
+Lean proves `connected_count_sq_le_matching_product` for a finite simple graph on at least two vertices and any matching. The theorem uses the squared local factor
+
+$$
+q(a,b)=2^{a+b}+3(2^a-1)(2^b-1)
+$$
+
+for each matched edge with endpoint degrees $a+1$ and $b+1$, and factor $2^{d(v)}-1$ for each unmatched vertex. The product bounds the square of the number of connected spanning edge sets. The proof first sums out the selected matching edges, then applies the finite two-support Cauchy–Schwarz inequality. The intermediate theorem `edge_cover_sum_le_partition_product` applies to arbitrary partitions of the vertices. [Finner, 1992](https://doi.org/10.1214/aop/1176989534)
+
+Lean uses the estimate to prove `no_subcubic_half_order_seven`, `no_subcubic_half_order_eight` and `half_subcubic_order_le_six` for the frozen BEAC half-graph predicate. The proof uses degree counts, parity and greedy matching. Kao's Theorem 2′ and exact census already imply the stronger order bound of three. His sole order-seven and order-eight examples are `FUxuo` and `GEjeno` with maximum degrees four and five. The contribution here is the independent structural argument and the Lean inequalities. [Kao, Theorem 2′](https://github.com/koolkao/half-connected-graphs/blob/b3377d297f48378a8538cb7d327803c33ad64bb6/NOTE.md#L114-L146) · [Exact census and catalogue](https://github.com/koolkao/half-connected-graphs/blob/b3377d297f48378a8538cb7d327803c33ad64bb6/NOTE.md#L193-L203)
+
+The exact unrestricted ten-vertex BEAC census is in progress. [Frozen BEAC target](https://github.com/lean4human/L4H-20261226-062317-BEAC-WeissHalfGraphCounts/blob/2773ae09cfc1521c80d91af7349007a00506d9a2/lean/targets/proposition/Target.lean)
+
+[Full matching argument and prior-work comparison](matching-argument.md)
+
 ## Reproduce
 
-Use Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. The frozen target SHA-256 is `d03edcb053ae0754457357af290c3fb93ca24b5792b2497ce4f4474142919227`. From the pinned topic's Lake environment, run:
+Use Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Run from the pinned topic's Lake environment.
 
 ```sh
 lake env sh -c 'cd "$1" && sh replay.sh "$2"' sh "$package_dir" "$topic_checkout"
 ```
 
-Here `package_dir` is this directory and `topic_checkout` points to the pinned census checkout at commit `95fdd0173dcf7d219e0504079284040909bfe945`. The replay compiles eight modules into a fresh directory and checks each module. [Frozen target](https://github.com/lean4human/L4H-20261226-062317-BEAC-WeissHalfGraphCounts/blob/2773ae09cfc1521c80d91af7349007a00506d9a2/lean/targets/proposition/Target.lean) · [Pinned prerequisite proof sources](https://github.com/ElonSG/L4H-20261226-062317-BEAC-WeissHalfGraphCounts/tree/95fdd0173dcf7d219e0504079284040909bfe945/docs/research/weiss-half-census)
+Here `package_dir` is this directory and `topic_checkout` is the pinned census checkout at commit `95fdd0173dcf7d219e0504079284040909bfe945`. The replay assembles the exact inputs into a fresh directory, checks their hashes and verifies every module independently. [Pinned prerequisite proof sources](https://github.com/ElonSG/L4H-20261226-062317-BEAC-WeissHalfGraphCounts/tree/95fdd0173dcf7d219e0504079284040909bfe945/docs/research/weiss-half-census)
 
 The included source `first-edge-cover-case.rs` enumerates the 128 edge subsets of a six-vertex example with degree sequence \((2,2,3,3,2,2)\). It reports 43 edge covers and 23 connected spanning choices. The squared edge-cover count \(1849\) is bounded by the degree product \(3969\). Run:
 
