@@ -61,4 +61,12 @@ WeissIsomorphism WeissVertexExtension WeissIsoCompute WeissFastConnectivity
 WeissExtensionCertificate WeissLayersFive
 ```
 
-The clean compilation and kernel check returned zero. The exact Rust census covers orders six through ten, where the Lean certificates remain in progress. Codex (GPT-6) developed and checked the new vertex-extension certificates and connectivity proof.
+The clean compilation and kernel check returned zero. Codex (GPT-6) developed and checked the new vertex-extension certificates and connectivity proof.
+
+WeissSixBounds.lean proves that there are no qualifying graphs on six vertices. Lean verifies all 1,088 extensions of the 34 five-vertex representatives, then excludes each of the 156 six-vertex candidates. For some of the denser candidates the proof verifies a strict lower bound above one half on a subgraph. Adding an edge preserves that strict bound because it at least doubles the count of connected spanning subgraphs and exactly doubles the count of all spanning subgraphs. The remaining candidates use the exact half test. The exclusions are checked in 39 batches.
+
+Extend the five-vertex build order by WeissSixCoverage, WeissHalfMonotone, WeissPartialLayers and WeissSixBounds. Run `leanchecker WeissSixBounds`. Strict compilation and the separate kernel replay returned zero.
+
+WeissOrderSevenWitness.lean proves existence at order seven using Kao's graph6 row FUxuo. The graph has 13 edges and the connected spanning count is exactly 4,096 out of 8,192. Splitting by the inclusion of the three designated edges gives counts 198, 478, 466, 584, 454, 596, 608 and 712. The checker verifies each count and sums them. For this witness, compile Target, WeissCensusBasics, WeissExecutableCount, WeissExecutableSmall, WeissFastConnectivity, WeissCountSplit and WeissOrderSevenWitness, with the flags specified above. Run `leanchecker WeissOrderSevenWitness`, which returned zero.
+
+Lean certifies the exact class counts through order six and the existence of a qualifying graph at order seven. Uniqueness at order seven and the census upper bounds at orders eight through ten remain in progress. Codex (GPT-6) developed the six-vertex certificates, the split counter and the seven-vertex witness proof.

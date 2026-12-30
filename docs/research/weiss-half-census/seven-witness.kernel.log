@@ -1,0 +1,2 @@
+'WeissExecutableCount.order_seven_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker WeissOrderSevenWitness exit 0
