@@ -1,0 +1,2 @@
+'WeissExecutableCount.order_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker WeissNineFinal exit 0

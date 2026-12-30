@@ -1,0 +1,14 @@
+WeissNineWitnesses
+WeissPivotCoverage
+WeissSubsetConvolution
+WeissExtensionConvolution
+WeissSubmaskList
+WeissExtensionInverseCheck
+WeissNeighborhoodTransform
+WeissNeighborhoodRows
+WeissExtensionBatchCheck
+WeissPackedDigit
+WeissTernaryIndex
+WeissPackedInverse
+WeissNineBatchCertificate
+WeissNineIndexedRanges

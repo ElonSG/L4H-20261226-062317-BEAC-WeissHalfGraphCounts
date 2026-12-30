@@ -1,0 +1,9 @@
+'WeissExecutableCount.countNineA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.countNineB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.order_nine_two_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 42.71
+user 23.77
+sys 18.82
+real 47.30
+user 23.50
+sys 23.67
