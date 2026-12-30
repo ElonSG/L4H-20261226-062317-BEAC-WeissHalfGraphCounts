@@ -1,13 +1,15 @@
 import WeissQuarticCutBudget
 
 open SimpleGraph
+open scoped BigOperators
 
 namespace WeissExecutableCount
 
-theorem quartic_odd_components_budget {n : ℕ} (G : SimpleGraph (Fin n))
-    [DecidableRel G.Adj] (hReg : ∀ v, G.degree v = 4) (hConn : G.Connected)
+theorem degree_four_odd_components_budget {n : ℕ} (G : SimpleGraph (Fin n))
+    [DecidableRel G.Adj] (hMax : ∀ v, G.degree v ≤ 4) (hConn : G.Connected)
     (S : Set (Fin n)) (hS : S.Nonempty) :
-    9 * ((⊤ : G.Subgraph).deleteVerts S).coe.oddComponents.ncard ≤ n + 7*S.ncard := by
+    9 * ((⊤ : G.Subgraph).deleteVerts S).coe.oddComponents.ncard ≤
+      n + 7*S.ncard + 2 * ∑ v : Fin n, (4-G.degree v) := by
   classical
   let D := (⊤ : G.Subgraph).deleteVerts S
   let H := D.coe
@@ -48,9 +50,15 @@ theorem quartic_odd_components_budget {n : ℕ} (G : SimpleGraph (Fin n))
     exact hw (hMem.mpr ⟨y,hY,rfl⟩)
   obtain ⟨s,hs⟩ := hS
   have hS' : S.toFinset.Nonempty := ⟨s,Set.mem_toFinset.mpr hs⟩
-  have hBudget := quartic_odd_block_budget G hReg hConn S.toFinset hS' U blocks hDisj
+  have hBudget := degree_four_odd_block_budget G hMax hConn S.toFinset hS' U blocks hDisj
     hApart hOdd hOutside
   simpa only [U,H,D,← Set.ncard_eq_toFinset_card'] using hBudget
+
+theorem quartic_odd_components_budget {n : ℕ} (G : SimpleGraph (Fin n))
+    [DecidableRel G.Adj] (hReg : ∀ v, G.degree v = 4) (hConn : G.Connected)
+    (S : Set (Fin n)) (hS : S.Nonempty) :
+    9 * ((⊤ : G.Subgraph).deleteVerts S).coe.oddComponents.ncard ≤ n + 7*S.ncard := by
+  simpa [hReg] using degree_four_odd_components_budget G (fun v => le_of_eq (hReg v)) hConn S hS
 
 theorem odd_components_ncard_le_one_of_connected {V : Type*} [Finite V]
     (G : SimpleGraph V) (hConn : G.Connected) : G.oddComponents.ncard ≤ 1 := by

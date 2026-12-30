@@ -1,6 +1,7 @@
 import WeissQuarticTutte
 
 open SimpleGraph
+open scoped BigOperators
 
 namespace WeissExecutableCount
 
@@ -92,9 +93,9 @@ private theorem option_set_ncard_of_none {V : Type*} [Finite V]
     _ = (insert none (Option.some '' (Option.some ⁻¹' S))).ncard := congrArg Set.ncard hSet
     _ = _ := by rw [Set.ncard_insert_of_notMem (by simp),Set.ncard_image_of_injective _ (Option.some_injective V)]
 
-private theorem quartic_connected_odd_small_augmented_perfect_matching {n : ℕ}
-    (hn : n < 27) (hOdd : Odd n) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
-    (hReg : ∀ v, G.degree v = 4) (hConn : G.Connected) :
+private theorem degree_four_connected_odd_augmented_perfect_matching {n : ℕ}
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hMax : ∀ v, G.degree v ≤ 4)
+    (hSmall : n + 2 * (∑ v : Fin n, (4-G.degree v)) < 27) (hOdd : Odd n) (hConn : G.Connected) :
     ∃ M : (withUniversal G).Subgraph, M.IsPerfectMatching := by
   classical
   apply (SimpleGraph.tutte (G := withUniversal G)).mpr
@@ -117,8 +118,8 @@ private theorem quartic_connected_odd_small_augmented_perfect_matching {n : ℕ}
       simp only [Nat.odd_iff] at hParity hOdd
       omega
     by_cases hT : T.Nonempty
-    · have hBudget := quartic_odd_components_budget G hReg hConn T hT
-      change 9*R.coe.oddComponents.ncard ≤ n + 7*T.ncard at hBudget
+    · have hBudget := degree_four_odd_components_budget G hMax hConn T hT
+      change 9*R.coe.oddComponents.ncard ≤ n + 7*T.ncard + 2 * ∑ v : Fin n, (4-G.degree v) at hBudget
       omega
     · have hEmpty : T = ∅ := Set.not_nonempty_iff_eq_empty.mp hT
       have hR : R.coe.Connected := by
@@ -154,12 +155,12 @@ private theorem quartic_connected_odd_small_augmented_perfect_matching {n : ℕ}
     simp only [Nat.odd_iff] at hCon hOdd
     omega
 
-theorem quartic_connected_odd_small_near_perfect_matching {n : ℕ}
-    (hn : n < 27) (hOdd : Odd n) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
-    (hReg : ∀ v, G.degree v = 4) (hConn : G.Connected) :
+theorem degree_four_connected_odd_near_perfect_matching {n : ℕ}
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hMax : ∀ v, G.degree v ≤ 4)
+    (hSmall : n + 2 * (∑ v : Fin n, (4-G.degree v)) < 27) (hOdd : Odd n) (hConn : G.Connected) :
     ∃ F : G.Subgraph, F.IsMatching ∧ F.verts.ncard = n-1 := by
   classical
-  obtain ⟨M,hM⟩ := quartic_connected_odd_small_augmented_perfect_matching hn hOdd G hReg hConn
+  obtain ⟨M,hM⟩ := degree_four_connected_odd_augmented_perfect_matching G hMax hSmall hOdd hConn
   obtain ⟨w,hW,_⟩ := Subgraph.isPerfectMatching_iff.mp hM none
   cases w with
   | none => exact ((withUniversal G).irrefl (M.adj_sub hW)).elim
@@ -187,6 +188,14 @@ theorem quartic_connected_odd_small_near_perfect_matching {n : ℕ}
       rw [Set.ncard_compl]
       simp
 
+theorem quartic_connected_odd_small_near_perfect_matching {n : ℕ}
+    (hn : n < 27) (hOdd : Odd n) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
+    (hReg : ∀ v, G.degree v = 4) (hConn : G.Connected) :
+    ∃ F : G.Subgraph, F.IsMatching ∧ F.verts.ncard = n-1 :=
+  degree_four_connected_odd_near_perfect_matching G (fun v => le_of_eq (hReg v))
+    (by simpa [hReg] using hn) hOdd hConn
+
+#print axioms degree_four_connected_odd_near_perfect_matching
 #print axioms quartic_connected_odd_small_near_perfect_matching
 
 end WeissExecutableCount

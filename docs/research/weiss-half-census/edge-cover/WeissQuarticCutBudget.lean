@@ -36,23 +36,24 @@ private theorem sum_inner_degree {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableR
   exact Finset.sum_congr rfl (fun v _ => hDegree v)
 
 private theorem quartic_cut_size_of_odd_block {n : ℕ} (G : SimpleGraph (Fin n))
-    [DecidableRel G.Adj] (hReg : ∀ v, G.degree v = 4) (hConn : G.Connected)
+    [DecidableRel G.Adj] (hMax : ∀ v, G.degree v ≤ 4) (hConn : G.Connected)
     (B S : Finset (Fin n)) (hS : S.Nonempty) (hDisj : Disjoint B S) (hOdd : Odd B.card)
     (hOutside : ∀ v ∈ B, ∀ w, G.Adj v w → w ∉ B → w ∈ S) :
-    9 ≤ B.card + 2 * ∑ v ∈ B, (cutNeighbors G S v).card := by
+    9 ≤ B.card + 2 * (∑ v ∈ B, (cutNeighbors G S v).card) +
+      2 * ∑ v ∈ B, (4-G.degree v) := by
   classical
   let H := G.induce (B : Set (Fin n))
   let cut := ∑ v ∈ B, (cutNeighbors G S v).card
-  have hBalance : 4*B.card = cut + 2*H.edgeFinset.card := by
+  let deficit := ∑ v ∈ B, (4-G.degree v)
+  have hBalance : 4*B.card = cut + 2*H.edgeFinset.card + deficit := by
     rw [← sum_inner_degree G B]
-    unfold cut
-    rw [← Finset.sum_add_distrib]
+    unfold cut deficit
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
     calc
-      _ = ∑ v ∈ B, G.degree v := by simp [hReg,Nat.mul_comm]
+      _ = ∑ _ ∈ B, (4 : ℕ) := by simp [Nat.mul_comm]
       _ = _ := by
         apply Finset.sum_congr rfl
         intro v hv
-        rw [← G.card_neighborFinset_eq_degree]
         have hUnion : cutNeighbors G S v ∪ cutNeighbors G B v = G.neighborFinset v := by
           ext w
           rw [G.mem_neighborFinset]
@@ -65,7 +66,8 @@ private theorem quartic_cut_size_of_odd_block {n : ℕ} (G : SimpleGraph (Fin n)
             · exact .inl ⟨hOutside v hv w h hw,h⟩
         have hApart : Disjoint (cutNeighbors G S v) (cutNeighbors G B v) :=
           hDisj.symm.mono (Finset.filter_subset _ _) (Finset.filter_subset _ _)
-        rw [← hUnion,Finset.card_union_of_disjoint hApart]
+        rw [← Finset.card_union_of_disjoint hApart,hUnion,G.card_neighborFinset_eq_degree]
+        exact (Nat.add_sub_of_le (hMax v)).symm
   have hPositive : 0 < cut := by
     obtain ⟨s,hs⟩ := hS
     obtain ⟨u,hu⟩ := Finset.card_pos.mp hOdd.pos
@@ -78,7 +80,7 @@ private theorem quartic_cut_size_of_odd_block {n : ℕ} (G : SimpleGraph (Fin n)
       (f := fun x => (cutNeighbors G S x).card) (fun _ _ => Nat.zero_le _) hv)
   have hInternal : H.edgeFinset.card ≤ B.card.choose 2 := by
     simpa [H] using H.card_edgeFinset_le_card_choose_two
-  change 9 ≤ B.card + 2*cut
+  change 9 ≤ B.card + 2*cut + 2*deficit
   by_cases hOne : B.card = 1
   · rw [hOne] at hInternal
     change H.edgeFinset.card ≤ 0 at hInternal
@@ -104,15 +106,15 @@ private theorem cut_neighbor_sum_symmetric {n : ℕ} (G : SimpleGraph (Fin n))
   · simp [h,h.symm]
   · simp [h,show ¬ G.Adj w v from fun h' => h h'.symm]
 
-theorem quartic_odd_block_budget {n : ℕ} {ι : Type*} [DecidableEq ι]
-    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hReg : ∀ v, G.degree v = 4)
+theorem degree_four_odd_block_budget {n : ℕ} {ι : Type*} [DecidableEq ι]
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hMax : ∀ v, G.degree v ≤ 4)
     (hConn : G.Connected) (S : Finset (Fin n)) (hS : S.Nonempty)
     (U : Finset ι) (blocks : ι → Finset (Fin n))
     (hDisj : Set.PairwiseDisjoint (↑U : Set ι) blocks)
     (hApart : ∀ i ∈ U, Disjoint (blocks i) S)
     (hOdd : ∀ i ∈ U, Odd (blocks i).card)
     (hOutside : ∀ i ∈ U, ∀ v ∈ blocks i, ∀ w, G.Adj v w → w ∉ blocks i → w ∈ S) :
-    9*U.card ≤ n + 7*S.card := by
+    9*U.card ≤ n + 7*S.card + 2 * ∑ v : Fin n, (4-G.degree v) := by
   classical
   let A := U.biUnion blocks
   have hDisjoint : Disjoint A S := by
@@ -131,13 +133,31 @@ theorem quartic_odd_block_budget {n : ℕ} {ι : Type*} [DecidableEq ι]
       _ ≤ ∑ v ∈ S, G.degree v := Finset.sum_le_sum fun v _ => by
         rw [cut_neighbors_eq_inter, ← G.card_neighborFinset_eq_degree]
         exact Finset.card_le_card Finset.inter_subset_left
-      _ = _ := by simp [hReg,Nat.mul_comm]
+      _ ≤ ∑ _ ∈ S, (4 : ℕ) := Finset.sum_le_sum fun v _ => hMax v
+      _ = _ := by simp [Nat.mul_comm]
+  have hSumDeficit : (∑ i ∈ U, ∑ v ∈ blocks i, (4-G.degree v)) ≤
+      ∑ v : Fin n, (4-G.degree v) := by
+    rw [← Finset.sum_biUnion hDisj]
+    exact Finset.sum_le_sum_of_subset (Finset.subset_univ _)
   have hBudget := Finset.sum_le_sum (s := U)
-    (fun i hi => quartic_cut_size_of_odd_block G hReg hConn (blocks i) S hS
+    (fun i hi => quartic_cut_size_of_odd_block G hMax hConn (blocks i) S hS
       (hApart i hi) (hOdd i hi) (hOutside i hi))
-  rw [Finset.sum_const,Nat.nsmul_eq_mul,Finset.sum_add_distrib,← Finset.mul_sum] at hBudget
+  simp only [Finset.sum_const,Nat.nsmul_eq_mul,Finset.sum_add_distrib,← Finset.mul_sum] at hBudget
   omega
 
+theorem quartic_odd_block_budget {n : ℕ} {ι : Type*} [DecidableEq ι]
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hReg : ∀ v, G.degree v = 4)
+    (hConn : G.Connected) (S : Finset (Fin n)) (hS : S.Nonempty)
+    (U : Finset ι) (blocks : ι → Finset (Fin n))
+    (hDisj : Set.PairwiseDisjoint (↑U : Set ι) blocks)
+    (hApart : ∀ i ∈ U, Disjoint (blocks i) S)
+    (hOdd : ∀ i ∈ U, Odd (blocks i).card)
+    (hOutside : ∀ i ∈ U, ∀ v ∈ blocks i, ∀ w, G.Adj v w → w ∉ blocks i → w ∈ S) :
+    9*U.card ≤ n + 7*S.card := by
+  simpa [hReg] using degree_four_odd_block_budget G (fun v => le_of_eq (hReg v)) hConn
+    S hS U blocks hDisj hApart hOdd hOutside
+
+#print axioms degree_four_odd_block_budget
 #print axioms quartic_odd_block_budget
 
 end WeissExecutableCount
