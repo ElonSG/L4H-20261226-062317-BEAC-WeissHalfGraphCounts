@@ -1,0 +1,8 @@
+'WeissExecutableCount.half_excludes_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.half_delete_vertex_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 29.48
+user 2.97
+sys 24.68
+real 41.07
+user 2.65
+sys 33.68

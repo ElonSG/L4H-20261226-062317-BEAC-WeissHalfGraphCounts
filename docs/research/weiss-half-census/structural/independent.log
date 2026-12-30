@@ -1,0 +1,19 @@
+Compile WeissCutVertex
+'WeissExecutableCount.half_excludes_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.half_delete_vertex_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 65.77
+user 3.13
+sys 45.05
+real 66.37
+user 2.43
+sys 45.12
+leanchecker WeissCutVertex exit 0
+Compile WeissStrictMonotonicity
+'WeissExecutableCount.proper_supergraph_of_half_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 48.06
+user 2.48
+sys 33.67
+real 64.02
+user 2.37
+sys 43.73
+leanchecker WeissStrictMonotonicity exit 0
