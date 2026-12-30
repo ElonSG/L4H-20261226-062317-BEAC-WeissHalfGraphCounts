@@ -1,4 +1,5 @@
 import WeissEdgeCoverPartition
+import WeissPartitionBoundary
 
 open SimpleGraph
 open scoped BigOperators NNReal Sym2
@@ -93,14 +94,19 @@ theorem singleton_block_cover_sq_sum {n : ℕ} {I : Type*} [DecidableEq I]
     Finset.card_erase_of_mem (Finset.empty_mem_powerset _), Finset.card_powerset,
     G.card_incidenceFinset_eq_degree v]
 
-theorem adjacent_block_cover_sq_sum_le {n : ℕ} {I : Type*} [DecidableEq I]
+private theorem adjacent_block_cover_identity {n : ℕ} {I : Type*} [DecidableEq I]
     (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (U : Finset I)
     (vertices : I → Finset (Fin n)) (i : I) (hi : i ∈ U)
-    (hPairwise : Set.PairwiseDisjoint (↑U : Set I) vertices) {u v : Fin n} (hAdj : G.Adj u v)
-    (hBlock : vertices i = {u,v}) :
-    (∑ S ∈ (blockOutsideEdges G U vertices i).powerset,
-      (∑ T ∈ (blockInsideEdges G (vertices i)).powerset, blockCoverFactor G (vertices i) S T)^2) ≤
-        (mergeCoverSquaredBound (G.degree u - 1) (G.degree v - 1) : ℝ≥0) := by
+    (hPairwise : Set.PairwiseDisjoint (↑U : Set I) vertices) {u v : Fin n}
+    (hAdj : G.Adj u v) (hBlock : vertices i = {u,v}) :
+    let e := s(u,v)
+    let left := (G.incidenceFinset u).erase e
+    let right := (G.incidenceFinset v).erase e
+    blockOutsideEdges G U vertices i = left ∪ right ∧
+      Disjoint left right ∧ left.card = G.degree u - 1 ∧ right.card = G.degree v - 1 ∧
+      ∀ S ∈ (left ∪ right).powerset,
+        (∑ T ∈ (blockInsideEdges G (vertices i)).powerset, blockCoverFactor G (vertices i) S T) =
+          mergeCoverFactor left right S := by
   classical
   let e := s(u,v)
   let left := (G.incidenceFinset u).erase e
@@ -149,15 +155,75 @@ theorem adjacent_block_cover_sq_sum_le {n : ℕ} {I : Type*} [DecidableEq I]
       Finset.sum_powerset_insert (Finset.notMem_empty e)]
     simp [blockCoverFactor, Finset.prod_pair hNe, nonisolationIndicator, hEU, hEV,
       mergeCoverFactor, left, right, hIntersect, add_comm]
-  rw [hOut, hBlock, block_inside_eq_of_adj G hAdj]
-  rw [Finset.sum_congr rfl (fun S hS => congrArg (fun z : ℝ≥0 => z ^ 2) (hT S hS))]
   have hCardLeft : left.card = G.degree u - 1 := by
     simp [left, Finset.card_erase_of_mem heU, G.card_incidenceFinset_eq_degree u]
   have hCardRight : right.card = G.degree v - 1 := by
     simp [right, Finset.card_erase_of_mem heV, G.card_incidenceFinset_eq_degree v]
-  simpa only [hCardLeft, hCardRight] using merge_cover_factor_sq_sum_le_sizes left right hDisj
+  refine ⟨hOut, hDisj, hCardLeft, hCardRight, ?_⟩
+  intro S hS
+  rw [hBlock, block_inside_eq_of_adj G hAdj]
+  exact hT S hS
+
+theorem adjacent_block_cover_sq_sum_le {n : ℕ} {I : Type*} [DecidableEq I]
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (U : Finset I)
+    (vertices : I → Finset (Fin n)) (i : I) (hi : i ∈ U)
+    (hPairwise : Set.PairwiseDisjoint (↑U : Set I) vertices) {u v : Fin n} (hAdj : G.Adj u v)
+    (hBlock : vertices i = {u,v}) :
+    (∑ S ∈ (blockOutsideEdges G U vertices i).powerset,
+      (∑ T ∈ (blockInsideEdges G (vertices i)).powerset, blockCoverFactor G (vertices i) S T)^2) ≤
+        (mergeCoverSquaredBound (G.degree u - 1) (G.degree v - 1) : ℝ≥0) := by
+  obtain ⟨hOut, hDisj, hLeft, hRight, hSum⟩ :=
+    adjacent_block_cover_identity G U vertices i hi hPairwise hAdj hBlock
+  rw [hOut, Finset.sum_congr rfl (fun S hS => congrArg (fun z : ℝ≥0 => z ^ 2) (hSum S hS))]
+  simpa only [hLeft, hRight] using merge_cover_factor_sq_sum_le_sizes _ _ hDisj
+
+theorem adjacent_block_boundary_sq_sum_le {n : ℕ} {I : Type*} [DecidableEq I]
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (U : Finset I)
+    (vertices : I → Finset (Fin n)) (i : I) (hi : i ∈ U)
+    (hPairwise : Set.PairwiseDisjoint (↑U : Set I) vertices) {u v : Fin n} (hAdj : G.Adj u v)
+    (hBlock : vertices i = {u,v}) :
+    (∑ S ∈ (blockOutsideEdges G U vertices i).powerset,
+      (∑ T ∈ (blockInsideEdges G (vertices i)).powerset, blockBoundaryCoverFactor G (vertices i) S T)^2) ≤
+        (mergeCoverSquaredBound (G.degree u - 1) (G.degree v - 1) : ℝ≥0) - 1 := by
+  obtain ⟨hOut, hDisj, hLeft, hRight, hSum⟩ :=
+    adjacent_block_cover_identity G U vertices i hi hPairwise hAdj hBlock
+  rw [hOut]
+  let left := (G.incidenceFinset u).erase s(u,v)
+  let right := (G.incidenceFinset v).erase s(u,v)
+  calc
+    _ = ∑ S ∈ (left ∪ right).powerset, boundaryMergeCoverFactor left right S ^ 2 := by
+      apply Finset.sum_congr rfl
+      intro S hS
+      apply congrArg (fun z : ℝ≥0 => z ^ 2)
+      by_cases hS' : S.Nonempty
+      · simpa only [blockBoundaryCoverFactor, boundaryMergeCoverFactor, ite_eq_left hS'] using hSum S hS
+      · simp [blockBoundaryCoverFactor, boundaryMergeCoverFactor, hS']
+    _ ≤ _ := by
+      have hL : left.card = G.degree u - 1 := hLeft
+      have hR : right.card = G.degree v - 1 := hRight
+      simpa only [hL, hR] using boundary_merge_sum_sq_le left right hDisj
+
+theorem singleton_block_boundary_sq_sum {n : ℕ} {I : Type*} [DecidableEq I]
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (U : Finset I)
+    (vertices : I → Finset (Fin n)) (i : I) (hi : i ∈ U)
+    (hPairwise : Set.PairwiseDisjoint (↑U : Set I) vertices) {v : Fin n}
+    (hBlock : vertices i = {v}) :
+    (∑ S ∈ (blockOutsideEdges G U vertices i).powerset,
+      (∑ T ∈ (blockInsideEdges G (vertices i)).powerset, blockBoundaryCoverFactor G (vertices i) S T)^2) =
+        (((2^G.degree v - 1 : ℕ)) : ℝ≥0) := by
+  rw [← singleton_block_cover_sq_sum G U vertices i hi hPairwise hBlock]
+  rw [hBlock, block_inside_empty_of_singleton]
+  apply Finset.sum_congr rfl
+  intro S _
+  simp only [Finset.powerset_empty, Finset.sum_singleton]
+  by_cases hS : S.Nonempty
+  · rw [blockBoundaryCoverFactor, ite_eq_left hS]
+  · have hEmpty := Finset.not_nonempty_iff_eq_empty.mp hS
+    simp [hEmpty, blockBoundaryCoverFactor, blockCoverFactor, nonisolationIndicator]
 
 #print axioms singleton_block_cover_sq_sum
 #print axioms adjacent_block_cover_sq_sum_le
+#print axioms adjacent_block_boundary_sq_sum_le
+#print axioms singleton_block_boundary_sq_sum
 
 end WeissExecutableCount

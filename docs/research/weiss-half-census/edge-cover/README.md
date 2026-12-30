@@ -38,6 +38,12 @@ The exact unrestricted ten-vertex BEAC census is in progress. [Frozen BEAC targe
 
 [Full matching argument and prior-work comparison](matching-argument.md)
 
+## Requiring connectivity across each block boundary
+
+When the graph has at least three vertices, each matched pair is a proper subset of the vertices. Every connected spanning edge set meets the boundary of each pair. The local factor can therefore be set to zero on the empty boundary choice. Its square previously contributed one. The checked theorem `connected_count_sq_le_matching_boundary_product` uses $2^{a+b}+3(2^a-1)(2^b-1)-1$ for each matched pair, and again uses $2^{d(v)}-1$ for an unmatched vertex. The intermediate theorem `connected_count_le_partition_boundary_product` applies to any partition into nonempty proper blocks.
+
+The finite two-support argument follows from Finner's general inequality by assigning each block weight $1/2$. Theorem 2.1 of Pelekis, Ramon and Wang states this version in terms of independent coordinates and a fractional matching. Each edge between blocks occurs in exactly two factors. [Pelekis, Ramon and Wang, Theorem 2.1](https://arxiv.org/pdf/1511.07204v1) · [Finner, 1992](https://doi.org/10.1214/aop/1176989534)
+
 ## Reproduce
 
 Use Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Run from the pinned topic's Lake environment.

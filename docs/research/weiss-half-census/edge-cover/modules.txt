@@ -12,7 +12,10 @@ WeissSubcubicNineReduction
 WeissNoSubcubicNine
 WeissDisjointPowersets
 WeissDisjointFactorBound
+WeissBoundaryFactorBound
+WeissPartitionGeometry
 WeissEdgeCoverPartition
+WeissPartitionBoundary
 WeissEdgeCoverPairBlocks
 WeissMatchingEdgeCover
 WeissMatchingSelection
