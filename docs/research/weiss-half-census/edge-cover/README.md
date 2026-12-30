@@ -50,6 +50,10 @@ The checked theorem `WeissExecutableCount.half_subcubic_order_le_three` applies 
 
 Lean evaluates the connected spanning edge-set count only for these six isomorphism types. The counts are 38 for $K_4$, 14 for $K_4-e$, 5 for $C_4$, 52 for the complement of $P_3 \sqcup K_2$, 205 for $K_{3,3}$ and 198 for the prism. The proof compares each count with the half condition. Its dependency list uses the verified counting recurrence and the graph isomorphism lemma. Kao's Theorem 2′ and catalogue already imply the order bound. [Kao, Theorem 2′](https://github.com/koolkao/half-connected-graphs/blob/b3377d297f48378a8538cb7d327803c33ad64bb6/NOTE.md#L114-L146) · [Kao, exact census](https://github.com/koolkao/half-connected-graphs/blob/b3377d297f48378a8538cb7d327803c33ad64bb6/NOTE.md#L193-L203)
 
+## Requiring each component to meet the boundary
+
+The checked theorem `connected_count_le_partition_cut_product` requires a selected crossing edge for every nonempty subset of each block. The test is equivalent to requiring every selected internal component to meet a selected boundary edge. The squared local factor for a triangle with one boundary edge at each vertex falls from 247 to 220. The accompanying note gives the comparison with all-terminal network-reliability splitting and a checked four-cycle example for its shared-vertex test. [Cut bound and source comparison](cut-bound-note.md)
+
 ## Reproduce
 
 Use Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Run from the pinned topic's Lake environment.

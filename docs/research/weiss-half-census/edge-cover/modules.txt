@@ -36,3 +36,7 @@ WeissFiveLowGap
 WeissSubcubicFive
 WeissSubcubicFour
 WeissSubcubicSmallOrderBound
+WeissPartitionCuts
+WeissBoundaryComponents
+WeissTriangleCuts
+WeissBoundaryPartitionWitness
