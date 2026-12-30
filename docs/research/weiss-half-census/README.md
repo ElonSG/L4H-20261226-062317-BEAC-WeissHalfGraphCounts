@@ -4,6 +4,8 @@ This check concerns Lean4Human BEAC. The frozen target declares one complete iso
 
 The follow-up includes a Lean check of Kao's published twelve-vertex half graph. Its 30 edges have exactly 536,870,912 connected spanning subsets. [Twelve-vertex witness](order-twelve/README.md)
 
+The three-terminal gluing formula is checked in Lean. An exact Rust calculation applies it to the pinned catalogue and records the eligible simple gluings at orders 13, 14 and 15. [Three-terminal calculation](three-terminal-gluing/README.md)
+
 The independent Rust replay decodes each row and computes its exact connected-spanning count. For a vertex set $S$, subtract from the number of all spanning subgraphs the terms indexed by every proper subset $T\subsetneq S$ containing its first vertex. Each term is the connected count on $T$ times the unrestricted count on $S\setminus T$. This partitions the disconnected subgraphs according to the component of the first vertex. The replay also tests adjacency-preserving bijections between every same-order pair of listed graphs, with a degree constraint at each step. The order-two single edge has count one, the triangle has count four, and the order-seven positive control with 13 edges has count 4096. All 18 rows pass and are pairwise nonisomorphic.
 
 
