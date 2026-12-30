@@ -123,4 +123,39 @@ theorem quartic_ratio_below_half_squared_of_five_at_large_order {n m : ℕ}
 #print axioms quartic_ratio_below_half_squared_of_four_with_degree_two
 #print axioms quartic_ratio_below_half_squared_of_five_at_large_order
 
+theorem quartic_half_matching_ratio_of_two_low_degrees {n : ℕ} (hn : 2 < n)
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hHalf : weissHalf G)
+    (hMax : ∀ v, G.degree v ≤ 4) (M : Finset (Fin n × Fin n))
+    (hAdj : ∀ p ∈ M, G.Adj p.1 p.2)
+    (hDisj : Set.PairwiseDisjoint (↑M : Set (Fin n × Fin n))
+      (fun p => ({p.1,p.2} : Finset (Fin n)))) {a b : Fin n}
+    (hab : a ≠ b) (ha : G.degree a = 2) (hb : G.degree b < 4) :
+    (1/4 : ℚ) ≤ (15/16)^n * (14/15)^(M.card+1) * (4/5) := by
+  have hProd : (∏ v : Fin n, degreeFourRatio (G.degree v)) ≤
+      (15/16 : ℚ)^n * (4/5) * (14/15) := by
+    calc
+      _ ≤ ∏ v : Fin n, (15/16 : ℚ) *
+          (if v = a then 4/5 else 1) * (if v = b then 14/15 else 1) := by
+        apply Finset.prod_le_prod₀ (fun v _ => degree_four_ratio_nonnegative _)
+        intro v _
+        by_cases hA : v = a
+        · subst v
+          norm_num [ha,hab,degreeFourRatio]
+        · by_cases hB : v = b
+          · subst v
+            simpa [hab.symm,hb] using degree_four_ratio_low _ (hMax b)
+          · simpa [hA,hB] using degree_four_ratio_upper _ (hMax v)
+      _ = _ := by
+        rw [Finset.prod_mul_distrib,Finset.prod_mul_distrib,Finset.prod_const,
+          Finset.card_univ,Fintype.card_fin]
+        simp
+  calc
+    _ ≤ (14/15)^M.card * ∏ v : Fin n, degreeFourRatio (G.degree v) :=
+      quartic_matching_ratio hn G hHalf hMax M hAdj hDisj
+    _ ≤ (14/15)^M.card * ((15/16)^n * (4/5) * (14/15)) :=
+      mul_le_mul_of_nonneg_left hProd (by positivity)
+    _ = _ := by rw [pow_add]; ring
+
+#print axioms quartic_half_matching_ratio_of_two_low_degrees
+
 end WeissExecutableCount

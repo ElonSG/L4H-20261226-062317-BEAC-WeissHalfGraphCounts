@@ -62,6 +62,8 @@ The checked merge inequality `block_cut_energy_coarsen_two_blocks` shows that me
 
 The theorem `half_degree_at_most_four_order_le_twelve` improves the order bound to twelve. It uses a degree-deficit form of the matching bound and a cycle partition of the regular case. The block estimate allows induced chords through a separate inequality for replacing two boundary slots with one inside edge. [Order-thirteen exclusion](maximum-degree-four-order-twelve.md)
 
+The theorem `half_degree_at_most_four_order_le_eleven` further excludes order twelve. The four-regular case uses a chord from a long cycle and splits a spanning twelve-cycle into two six-vertex paths which both have chords. [Order-twelve exclusion](maximum-degree-four-order-eleven.md)
+
 ## Reproduce
 
 Use Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Run from the pinned topic's Lake environment.

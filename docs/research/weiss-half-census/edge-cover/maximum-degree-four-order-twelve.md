@@ -1,4 +1,4 @@
-# Maximum order twelve at degree at most four
+# Order at most twelve for maximum degree four
 
 The Lean theorem `WeissExecutableCount.half_degree_at_most_four_order_le_twelve` bounds the order of a half graph of maximum degree at most four. It uses the earlier order bound of thirteen and excludes the sole remaining order by treating its degree profiles and then its regular case. Kao’s Theorem 2′(a) gives the bound fourteen via the degree sum in its proof. [Kao, Theorem 2′(a) and proof](https://github.com/koolkao/half-connected-graphs/blob/b3377d297f48378a8538cb7d327803c33ad64bb6/NOTE.md#L114-L146)
 
