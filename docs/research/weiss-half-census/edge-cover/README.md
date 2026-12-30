@@ -1,0 +1,42 @@
+# An edge-cover inequality for BEAC
+
+The auxiliary Lean theorem `WeissExecutableCount.half_edge_cover_degree_bound` proves that every half graph \(G\) with at least two vertices satisfies
+
+$$
+2^{\sum_v d_G(v)}\le 4\prod_v(2^{d_G(v)}-1).
+$$
+
+Every connected spanning edge set is an edge cover. Write the edge-cover count as a sum of products of the vertices’ nonisolation indicators. Each edge affects exactly its two endpoints. Summing over one edge and applying Cauchy–Schwarz to its endpoint factors replaces each factor with the square root of the sum of its two squares. Repeating this operation gives the upper bound \(\prod_v\sqrt{2^{d_G(v)}-1}\) for the edge-cover count. Squaring and substituting the half identity gives the result. The proof uses the finite two-support case of the product-space inequality associated with Helmut Finner. The publication record and abstract were checked. The primary PDF endpoint did not return a readable edition. [Finner, 1992](https://doi.org/10.1214/aop/1176989534)
+
+The Lean corollary `half_subcubic_order_le_ten` applies when every degree is at most three. It gives \(8^n\le4\cdot7^n\), which fails for \(n\ge11\). Ming-Chih Kao's Corollary 3(b) already gives the same bound \(n\le10\). His stronger Theorem 2′(c) gives \(n/8\le(8/5)\log 2<1.1091\), hence \(n\le8\), for a subcubic half graph of order at least four. The contribution here is a checked degree-product inequality and a different proof of the weaker corollary. The frozen BEAC target separately asks for exact isomorphism-class counts through order ten. [Kao, v0.2.0, Corollary 3(b)](https://github.com/koolkao/half-connected-graphs/blob/b3377d297f48378a8538cb7d327803c33ad64bb6/NOTE.md#L64-L72) · [Kao, Theorem 2′(c)](https://github.com/koolkao/half-connected-graphs/blob/b3377d297f48378a8538cb7d327803c33ad64bb6/NOTE.md#L114-L146) · [Weiss's original question](https://mathoverflow.net/questions/516850) · [BEAC research thread](https://github.com/lean4human/L4H-20261226-062317-BEAC-WeissHalfGraphCounts/issues/2)
+
+### The case of ten vertices
+
+The following ordinary proof uses the same finite Cauchy–Schwarz inequality. If any vertex has degree at most two, then
+
+$$
+\prod_v\bigl(1-2^{-d_G(v)}\bigr)\le (3/4)(7/8)^9 < 1/4,
+$$
+
+since \(3\cdot 7^9=121{,}060{,}821<134{,}217{,}728=8^9\). The checked degree-product inequality instead requires this product to be at least \(1/4\) for a half graph. It remains to consider the cubic graph.
+
+Choose an edge \(uv\). First sum over whether \(uv\) is selected. For each choice of the four other edges incident to \(u\) or \(v\), the new merged factor is \(1+I_uI_v\), where \(I_u,I_v\) indicate whether the two respective external edge sets meet the choice. There are nine external choices with both indicators one and seven with at least one zero. The sum of squares of the merged factor is \(9\cdot2^2+7=43\). Every remaining edge belongs to two distinct factors, since \(G\) is simple. The other eight factors each have squared sum seven. Thus the squared edge-cover count is at most \(43\cdot7^8=247{,}886{,}443\). A cubic graph on ten vertices has fifteen edges, and a half graph with fifteen edges has \(2^{14}\) connected spanning choices, whose square is \(2^{28}=268{,}435{,}456\). This rules out the cubic case as well.
+
+## Reproduce
+
+Use Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. The frozen target SHA-256 is `d03edcb053ae0754457357af290c3fb93ca24b5792b2497ce4f4474142919227`. From the pinned topic's Lake environment, run:
+
+```sh
+lake env sh -c 'cd "$1" && sh replay.sh "$2"' sh "$package_dir" "$topic_checkout"
+```
+
+Here `package_dir` is this directory and `topic_checkout` points to the pinned census checkout at commit `95fdd0173dcf7d219e0504079284040909bfe945`. The replay compiles the five source inputs into a fresh directory and checks each module. [Frozen target](https://github.com/lean4human/L4H-20261226-062317-BEAC-WeissHalfGraphCounts/blob/2773ae09cfc1521c80d91af7349007a00506d9a2/lean/targets/proposition/Target.lean) · [Pinned prerequisite proof sources](https://github.com/ElonSG/L4H-20261226-062317-BEAC-WeissHalfGraphCounts/tree/95fdd0173dcf7d219e0504079284040909bfe945/docs/research/weiss-half-census)
+
+The included source `first-edge-cover-case.rs` enumerates the 128 edge subsets of a six-vertex example with degree sequence \((2,2,3,3,2,2)\). It reports 43 edge covers and 23 connected spanning choices. The squared edge-cover count \(1849\) is bounded by the degree product \(3969\). Run:
+
+```sh
+rustc --edition=2021 -D warnings -C opt-level=3 -C overflow-checks=yes first-edge-cover-case.rs -o first-edge-cover-case
+./first-edge-cover-case
+```
+
+Codex (GPT-6) developed and checked the Lean proofs and ran the exact small example. The original additions are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The referenced earlier inputs retain their terms.
