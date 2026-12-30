@@ -72,7 +72,7 @@ WeissOrderSevenWitness.lean proves existence at order seven using Kao's graph6 r
 ### Complete seven-vertex classification
 
 Lean now certifies the frozen class counts for orders one through seven as
-`0, 0, 1, 0, 0, 0, 1`. The unique seven-vertex class is represented by
+`0, 1, 1, 0, 0, 0, 1`. The unique seven-vertex class is represented by
 Ming-Chih Kao's graph6 row `FUxuo`. Its 13 edges give 8,192 spanning
 subgraphs, of which 4,096 are connected.
 
