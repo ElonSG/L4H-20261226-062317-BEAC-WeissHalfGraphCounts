@@ -4,7 +4,7 @@ This check concerns Lean4Human BEAC. The frozen target declares one complete iso
 
 The follow-up includes a Lean check of Kao's published twelve-vertex half graph. Its 30 edges have exactly 536,870,912 connected spanning subsets. [Twelve-vertex witness](order-twelve/README.md)
 
-An independent search found a half graph on thirteen vertices with 31 edges. Its two exact arithmetic checks give 1,073,741,824 connected subsets. The Lean check is in progress. [Thirteen-vertex witness](order-thirteen/README.md)
+An independent search found a half graph on thirteen vertices with 31 edges. Its two exact arithmetic checks give 1,073,741,824 connected subsets. Lean also verifies the count and half-graph equality. [Thirteen-vertex witness](order-thirteen/README.md)
 
 The three-terminal gluing formula is checked in Lean. An exact Rust calculation applies it to the pinned catalogue and records the eligible simple gluings at orders 13, 14 and 15. [Three-terminal calculation](three-terminal-gluing/README.md)
 

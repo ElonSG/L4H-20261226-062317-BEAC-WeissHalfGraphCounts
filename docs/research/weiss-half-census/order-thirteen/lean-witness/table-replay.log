@@ -1,0 +1,40 @@
+Compile WeissTwoRootWitnessXCounts
+real 36.41
+user 2.67
+sys 32.09
+real 43.13
+user 2.53
+sys 39.00
+leanchecker WeissTwoRootWitnessXCounts exit 0
+Compile WeissTwoRootWitnessYCounts
+real 27.24
+user 2.52
+sys 24.19
+real 42.07
+user 2.50
+sys 38.79
+leanchecker WeissTwoRootWitnessYCounts exit 0
+Compile WeissTwoRootWitnessXCheck
+real 164.81
+user 45.98
+sys 88.73
+real 114.82
+user 38.63
+sys 65.35
+leanchecker WeissTwoRootWitnessXCheck exit 0
+Compile WeissTwoRootWitnessYCheck
+real 108.87
+user 42.76
+sys 56.85
+real 165.25
+user 43.23
+sys 88.31
+leanchecker WeissTwoRootWitnessYCheck exit 0
+Compile WeissTwoRootWitnessSeparatedCount
+real 45.50
+user 17.36
+sys 25.80
+real 59.50
+user 16.96
+sys 38.15
+leanchecker WeissTwoRootWitnessSeparatedCount exit 0

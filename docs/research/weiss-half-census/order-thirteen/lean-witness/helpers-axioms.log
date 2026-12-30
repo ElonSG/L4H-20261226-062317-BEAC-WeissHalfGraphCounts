@@ -1,0 +1,4 @@
+'WeissExecutableCount.checkTreeConvolution_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.two_root_weight_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.two_root_bit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeissExecutableCount.separated_transform_eq_dot' depends on axioms: [propext, Classical.choice, Quot.sound]

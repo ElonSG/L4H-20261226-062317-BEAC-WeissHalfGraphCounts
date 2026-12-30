@@ -1,0 +1,8 @@
+Compile WeissTwoRootWitnessBothCount
+real 56.07
+user 20.89
+sys 32.47
+real 65.70
+user 21.23
+sys 42.72
+leanchecker WeissTwoRootWitnessBothCount exit 0

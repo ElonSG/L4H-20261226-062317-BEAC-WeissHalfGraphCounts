@@ -1,0 +1,9 @@
+Compile WeissTwoRootWitness
+'WeissExecutableCount.order_thirteen_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 44.36
+user 3.15
+sys 35.66
+real 88.36
+user 3.59
+sys 63.81
+leanchecker WeissTwoRootWitness exit 0

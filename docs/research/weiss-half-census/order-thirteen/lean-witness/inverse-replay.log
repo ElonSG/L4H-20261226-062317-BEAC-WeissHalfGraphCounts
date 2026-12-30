@@ -1,0 +1,32 @@
+Compile WeissTwoRootWitnessWeights
+real 21.27
+user 2.49
+sys 17.80
+real 37.11
+user 2.35
+sys 32.94
+leanchecker WeissTwoRootWitnessWeights exit 0
+Compile WeissTwoRootWitnessInverse
+real 32.37
+user 2.36
+sys 28.68
+real 40.44
+user 2.50
+sys 36.79
+leanchecker WeissTwoRootWitnessInverse exit 0
+Compile WeissTwoRootWitnessWeightCheck
+real 56.33
+user 18.75
+sys 35.45
+real 58.89
+user 18.20
+sys 39.47
+leanchecker WeissTwoRootWitnessWeightCheck exit 0
+Compile WeissTwoRootWitnessInverseCheck
+real 78.23
+user 33.89
+sys 39.39
+real 161.68
+user 38.54
+sys 96.16
+leanchecker WeissTwoRootWitnessInverseCheck exit 0

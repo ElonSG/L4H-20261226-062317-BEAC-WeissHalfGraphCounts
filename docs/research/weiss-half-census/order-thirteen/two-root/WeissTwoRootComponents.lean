@@ -227,6 +227,89 @@ theorem rootY_component_split {n : ℕ} (E : EdgeSet (n+2)) :
   simpa only [weightWithY,connectedWithY,oldWeight,subsetConvolution,Nat.cast_pow,Nat.cast_ofNat,
     Nat.cast_sum,Nat.cast_mul] using congrArg (fun k : ℕ => (k : ℤ)) h.symm
 
+private theorem oldLift_eq_doubleMap {n : ℕ} (S : VertexSet n) :
+    oldLift S = (S.map Fin.castSuccEmb).map Fin.castSuccEmb := by
+  rw [Finset.map_map]
+  rfl
+
+theorem oldWeight_lifted {n : ℕ} (E : EdgeSet (n+2)) (S : VertexSet n) :
+    oldWeight E S = 2^(internal ((S.map Fin.castSuccEmb).map Fin.castSuccEmb) E).card := by
+  rw [oldWeight, oldLift_eq_doubleMap]
+
+theorem weightWithX_lifted {n : ℕ} (E : EdgeSet (n+2)) (S : VertexSet n) :
+    weightWithX E S =
+      2^(internal (insert (Fin.last n).castSucc ((S.map Fin.castSuccEmb).map Fin.castSuccEmb)) E).card := by
+  rw [weightWithX, withX, oldLift_eq_doubleMap]
+  rfl
+
+theorem weightWithY_lifted {n : ℕ} (E : EdgeSet (n+2)) (S : VertexSet n) :
+    weightWithY E S =
+      2^(internal (insert (Fin.last (n+1)) ((S.map Fin.castSuccEmb).map Fin.castSuccEmb)) E).card := by
+  rw [weightWithY, withY, oldLift_eq_doubleMap]
+  rfl
+
+theorem weightWithBoth_lifted {n : ℕ} (E : EdgeSet (n+2)) (S : VertexSet n) :
+    weightWithBoth E S =
+      2^(internal (insert (Fin.last n).castSucc
+        (insert (Fin.last (n+1)) ((S.map Fin.castSuccEmb).map Fin.castSuccEmb))) E).card := by
+  rw [weightWithBoth, withBoth, withY, oldLift_eq_doubleMap]
+  rfl
+
+private theorem X_diff_X {n : ℕ} (S T : VertexSet n) :
+    withX S \ withX T = oldLift (S \ T) := by
+  ext u
+  rcases splitVertex u with (⟨v,rfl⟩ | rfl | rfl)
+  · simp
+  · simp [withX]
+  · simp [withX, (rootX_ne_rootY n).symm]
+
+private theorem X_subsets {n : ℕ} (S : VertexSet n) :
+    rootSubsets (withX S) (rootX n) = S.powerset.image withX := by
+  ext U
+  rw [rootSubsets,Finset.mem_filter,Finset.mem_powerset,Finset.mem_image]
+  constructor
+  · rintro ⟨hU,hr⟩
+    let T := S.filter (fun v => oldVertex n v ∈ U)
+    refine ⟨T,Finset.mem_powerset.mpr (Finset.filter_subset _ _),?_⟩
+    ext u
+    rcases splitVertex u with (⟨v,rfl⟩ | rfl | rfl)
+    · simp only [old_mem_withX,T,Finset.mem_filter]
+      exact ⟨And.right, fun h => ⟨(old_mem_withX S v).mp (hU h),h⟩⟩
+    · simp [withX,hr]
+    · constructor
+      · simp [withX,(rootX_ne_rootY n).symm]
+      · intro hu
+        have hh := hU hu
+        simp [withX,(rootX_ne_rootY n).symm] at hh
+  · rintro ⟨T,hT,rfl⟩
+    refine ⟨?_, by simp [withX]⟩
+    intro u hu
+    rcases splitVertex u with (⟨v,rfl⟩ | rfl | rfl)
+    · simp only [old_mem_withX] at hu ⊢
+      exact Finset.mem_powerset.mp hT hu
+    · simp [withX]
+    · simp [withX,(rootX_ne_rootY n).symm] at hu
+
+theorem rootX_component_split {n : ℕ} (E : EdgeSet (n+2)) :
+    subsetConvolution (connectedWithX E) (oldWeight E) = weightWithX E := by
+  funext S
+  have hr : rootX n ∈ withX S := by simp [withX]
+  have h := component_count_sum E hr
+  rw [X_subsets, Finset.sum_image (fun a _ b _ hab => withX_injective hab)] at h
+  simp only [X_diff_X] at h
+  simpa only [weightWithX,connectedWithX,oldWeight,subsetConvolution,Nat.cast_pow,Nat.cast_ofNat,
+    Nat.cast_sum,Nat.cast_mul] using congrArg (fun k : ℕ => (k : ℤ)) h.symm
+
+theorem connectedWithBoth_univ {n : ℕ} (E : EdgeSet (n+2)) :
+    connectedWithBoth E Finset.univ = connectedCount E := by
+  have hAll : withBoth (Finset.univ : VertexSet n) = Finset.univ := by
+    ext v
+    rcases splitVertex v with (⟨u,rfl⟩ | rfl | rfl)
+    · simp
+    · simp [withBoth]
+    · simp [withBoth,withY]
+  rw [connectedWithBoth,hAll,connectedCountOn_univ]
+
 #print axioms two_root_component_split
 
 end WeissExecutableCount
