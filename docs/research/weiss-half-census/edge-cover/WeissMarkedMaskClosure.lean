@@ -126,6 +126,61 @@ theorem bit_degree_four_template_energy_eq {n : ℕ} (E : Finset (Sym2 (Fin n)))
     Finset.filter_congr fun T _ => (marked_cuts_covered_iff_bit_closure T H).symm
   rw [hFilter]
 
+private def bitNeighborStep {n : ℕ} (neighbors : Fin n → ℕ) (hit : ℕ) : ℕ :=
+  let active := (Finset.univ : Finset (Fin n)).filter (fun v => hit.testBit v.val)
+  hit ||| active.fold (fun a b : ℕ => a ||| b) 0 neighbors
+
+private def bitNeighborClosure {n : ℕ} (neighbors : Fin n → ℕ) (hit : ℕ) : ℕ → ℕ
+  | 0 => hit
+  | t+1 =>
+    if hit = 2^n-1 then hit
+    else
+      let next := bitNeighborStep neighbors hit
+      if next = hit then hit else bitNeighborClosure neighbors next t
+
+private theorem bitNeighborClosure_eq {n : ℕ} (T : Finset (Sym2 (Fin n))) (hit k : ℕ) :
+    bitNeighborClosure (fun v => packVertices ((graph T).neighborFinset v)) hit k =
+      bitClosure T hit k := by
+  induction k generalizing hit with
+  | zero => rfl
+  | succ k ih =>
+    simp only [bitNeighborClosure,bitClosure,bitNeighborStep,bitClosureStep,ih]
+    rfl
+
+def factoredBitEnergy {n : ℕ} (E : Finset (Sym2 (Fin n))) : ℕ :=
+  let neighbors := E.powerset.image fun T =>
+    (T,(Vector.ofFn (fun v : Fin n => packVertices ((graph T).neighborFinset v))).toArray)
+  ∑ hit ∈ (Finset.univ : Finset (Fin n)).powerset,
+    (∏ v ∈ hit, (2^(4-(graph E).degree v)-1)) *
+      ((neighbors.filter (fun row => bitNeighborClosure
+        (fun v : Fin n => row.2[v.val]?.getD 0) (packVertices hit) n = 2^n-1)).card)^2
+
+theorem factored_bit_energy_eq {n : ℕ} (E : Finset (Sym2 (Fin n))) :
+    factoredBitEnergy E = degreeFourTemplateEnergy E := by
+  rw [← bit_degree_four_template_energy_eq]
+  unfold factoredBitEnergy bitDegreeFourTemplateEnergy
+  dsimp only
+  apply Finset.sum_congr rfl
+  intro H _
+  congr 2
+  let row (T : Finset (Sym2 (Fin n))) :=
+    (T,(Vector.ofFn (fun v : Fin n => packVertices ((graph T).neighborFinset v))).toArray)
+  let pred (T : Finset (Sym2 (Fin n))) := bitClosure T (packVertices H) n = 2^n-1
+  have hFilt :
+      (E.powerset.image row).filter (fun r => bitNeighborClosure
+        (fun v : Fin n => r.2[v.val]?.getD 0) (packVertices H) n = 2^n-1) =
+      (E.powerset.filter pred).image row := by
+    rw [Finset.filter_image]
+    congr 1
+    apply Finset.filter_congr
+    intro T _
+    have hGet (v : Fin n) : (row T).2[v.val]?.getD 0 = packVertices ((graph T).neighborFinset v) := by
+      simp [row,v.isLt]
+    simp only [hGet,bitNeighborClosure_eq,pred]
+  rw [hFilt,Finset.card_image_of_injective]
+  exact fun _ _ h => congrArg Prod.fst h
+
 #print axioms bit_degree_four_template_energy_eq
+#print axioms factored_bit_energy_eq
 
 end WeissExecutableCount

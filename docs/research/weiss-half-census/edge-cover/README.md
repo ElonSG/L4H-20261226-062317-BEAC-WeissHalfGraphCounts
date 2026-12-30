@@ -64,6 +64,8 @@ The theorem `half_degree_at_most_four_order_le_twelve` improves the order bound 
 
 The theorem `half_degree_at_most_four_order_le_eleven` further excludes order twelve. The four-regular case uses a chord from a long cycle and splits a spanning twelve-cycle into two six-vertex paths which both have chords. [Order-twelve exclusion](maximum-degree-four-order-eleven.md)
 
+The theorem `half_degree_at_most_four_order_le_ten` excludes order eleven. It reduces to two degree profiles, finds a split into dense five- and six-vertex blocks, and bounds their cut energies after correcting for degree deficits. [Order-eleven exclusion](maximum-degree-four-order-ten.md)
+
 ## Reproduce
 
 Use Lean 4.35.0 at `eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Run from the pinned topic's Lake environment.

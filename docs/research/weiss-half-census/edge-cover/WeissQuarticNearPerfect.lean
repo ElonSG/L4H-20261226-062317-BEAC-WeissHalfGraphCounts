@@ -328,4 +328,116 @@ theorem degree_four_even_matching_misses_at_most_two {n : ℕ}
 
 #print axioms degree_four_even_matching_misses_at_most_two
 
+private theorem degree_four_three_augmented_perfect_matching {n : ℕ}
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hMax : ∀ v, G.degree v ≤ 4)
+    (hSmall : n+2 * (∑ v : Fin n, (4-G.degree v)) < 47)
+    (hOdd : Odd n) (hConn : G.Connected) :
+    ∃ M : (withUniversal (withUniversal (withUniversal G))).Subgraph, M.IsPerfectMatching := by
+  classical
+  let H := withUniversal (withUniversal (withUniversal G))
+  have hEvenH : Even (Nat.card (Option (Option (Option (Fin n))))) := by
+    simp only [Nat.card_eq_fintype_card,Fintype.card_option,Fintype.card_fin]
+    simp only [Nat.even_iff,Nat.odd_iff] at hOdd ⊢
+    omega
+  apply (SimpleGraph.tutte (G := H)).mpr
+  intro S
+  by_cases hOuter : none ∈ S
+  · let T := Option.some ⁻¹' S
+    let D := (⊤ : H.Subgraph).deleteVerts S
+    let q := D.coe.oddComponents.ncard
+    have hIso := deleteUniversalIso (withUniversal (withUniversal G)) S hOuter
+    by_cases hMiddle : none ∈ T
+    · let R := Option.some ⁻¹' T
+      have hIso₂ := deleteUniversalIso (withUniversal G) T hMiddle
+      by_cases hInner : none ∈ R
+      · intro hViol
+        let C := Option.some ⁻¹' R
+        let F := (⊤ : G.Subgraph).deleteVerts C
+        have hQ : q = F.coe.oddComponents.ncard :=
+          odd_components_ncard_iso (hIso.trans (hIso₂.trans (deleteUniversalIso G R hInner)))
+        have hSet : S.ncard = C.ncard+3 := by
+          rw [option_set_ncard_of_none S hOuter,option_set_ncard_of_none T hMiddle,
+            option_set_ncard_of_none R hInner]
+        change S.ncard < q at hViol
+        have hParity : Odd q ↔ Odd (n-C.ncard) := by
+          rw [hQ,odd_ncard_oddComponents F.coe,deleted_vertex_card,Nat.card_fin]
+        have hCard : C.ncard ≤ n := by
+          rw [Set.ncard_eq_toFinset_card']
+          simpa using Finset.card_le_univ C.toFinset
+        have hGap : C.ncard+5 ≤ q := by
+          simp only [Nat.odd_iff] at hParity hOdd
+          omega
+        by_cases hC : C.Nonempty
+        · have hBudget := degree_four_odd_components_budget G hMax hConn C hC
+          change 9*F.coe.oddComponents.ncard ≤ n+7*C.ncard+
+            2 * (∑ v : Fin n, (4-G.degree v)) at hBudget
+          have hPos : 0 < C.ncard := (Set.ncard_pos (s := C)).mpr hC
+          omega
+        · have hEmpty : C = ∅ := Set.not_nonempty_iff_eq_empty.mp hC
+          have hF : F.coe.Connected := by
+            change ((⊤ : G.Subgraph).deleteVerts C).coe.Connected
+            rw [hEmpty]
+            exact connected_delete_no_vertices G hConn
+          have hFew := odd_components_ncard_le_one_of_connected F.coe hF
+          omega
+      · exact no_tutte_violator_of_even_connected_delete H S hEvenH
+          ((SimpleGraph.Iso.connected_iff (hIso.trans hIso₂)).mpr
+            (delete_connected_if_universal_remains G R hInner))
+    · exact no_tutte_violator_of_even_connected_delete H S hEvenH
+        (hIso.connected_iff.mpr (delete_connected_if_universal_remains (withUniversal G) T hMiddle))
+  · exact no_tutte_violator_of_even_connected_delete H S hEvenH
+      (delete_connected_if_universal_remains (withUniversal (withUniversal G)) S hOuter)
+
+theorem degree_four_odd_matching_misses_at_most_three {n : ℕ}
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hMax : ∀ v, G.degree v ≤ 4)
+    (hSmall : n+2 * (∑ v : Fin n, (4-G.degree v)) < 47)
+    (hOdd : Odd n) (hConn : G.Connected) :
+    ∃ F : G.Subgraph, F.IsMatching ∧ n-3 ≤ F.verts.ncard := by
+  classical
+  obtain ⟨M,hM⟩ := degree_four_three_augmented_perfect_matching G hMax hSmall hOdd hConn
+  let embed (v : Fin n) : Option (Option (Option (Fin n))) := some (some (some v))
+  have hInj : Function.Injective embed := fun _ _ h => Option.some.inj (Option.some.inj (Option.some.inj h))
+  let F : G.Subgraph :=
+    { verts := {v | ∃ w, M.Adj (embed v) (embed w)}
+      Adj := fun a b => M.Adj (embed a) (embed b)
+      adj_sub := fun h => M.adj_sub h
+      edge_vert := fun h => ⟨_,h⟩
+      symm := ⟨by intro a b h; exact Subgraph.Adj.symm h⟩ }
+  refine ⟨F,?_,?_⟩
+  · intro v hv
+    obtain ⟨w,hw⟩ := hv
+    exact ⟨w,hw,fun x hx => hInj (hM.1.eq_of_adj_left hx hw)⟩
+  let partner (v : Fin n) := (Subgraph.isPerfectMatching_iff.mp hM (embed v)).exists.choose
+  have hAdj (v : Fin n) : M.Adj (embed v) (partner v) :=
+    (Subgraph.isPerfectMatching_iff.mp hM (embed v)).exists.choose_spec
+  have hInjective : Function.Injective partner := by
+    intro v w hEq
+    have a : M.Adj (partner w) (embed v) := hEq ▸ (hAdj v).symm
+    exact hInj (hM.1.eq_of_adj_left a (hAdj w).symm)
+  let extra : Set (Option (Option (Option (Fin n)))) := {none,some none,some (some none)}
+  have hBad : partner '' F.vertsᶜ ⊆ extra := by
+    rintro _ ⟨v,hv,rfl⟩
+    cases h : partner v with
+    | none => simp [extra]
+    | some x =>
+      cases x with
+      | none => simp [extra]
+      | some x =>
+        cases x with
+        | none => simp [extra]
+        | some w => exact (hv ⟨w,by simpa only [h,embed] using hAdj v⟩).elim
+  have hSize : extra.ncard = 3 := by
+    have hPair : ({some none,some (some none)} : Set (Option (Option (Option (Fin n))))).ncard = 2 :=
+      Set.ncard_pair (by simp)
+    have hNone : none ∉ ({some none,some (some none)} : Set (Option (Option (Option (Fin n))))) := by simp
+    change (insert none ({some none,some (some none)} : Set (Option (Option (Option (Fin n)))))).ncard = 3
+    rw [Set.ncard_insert_of_notMem hNone,hPair]
+  have hCard : F.vertsᶜ.ncard ≤ 3 := by
+    rw [← Set.ncard_image_of_injective _ hInjective]
+    exact (Set.ncard_le_ncard hBad).trans_eq hSize
+  rw [Set.ncard_compl,Nat.card_fin] at hCard
+  omega
+
+#print axioms degree_four_odd_matching_misses_at_most_three
+
 end WeissExecutableCount

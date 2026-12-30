@@ -158,4 +158,149 @@ theorem quartic_half_matching_ratio_of_two_low_degrees {n : ℕ} (hn : 2 < n)
 
 #print axioms quartic_half_matching_ratio_of_two_low_degrees
 
+theorem quartic_half_matching_ratio_by_degree_counts {n : ℕ} (hn : 2 < n)
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hHalf : weissHalf G)
+    (hMax : ∀ v, G.degree v ≤ 4) (M : Finset (Fin n × Fin n))
+    (hAdj : ∀ p ∈ M, G.Adj p.1 p.2)
+    (hDisj : Set.PairwiseDisjoint (↑M : Set (Fin n × Fin n))
+      (fun p => ({p.1,p.2} : Finset (Fin n)))) :
+    let two := Finset.univ.filter (fun v => G.degree v = 2)
+    let three := Finset.univ.filter (fun v => G.degree v = 3)
+    (1/4 : ℚ) ≤ (15/16)^n * (14/15)^(M.card+three.card) * (4/5)^two.card := by
+  let two := Finset.univ.filter (fun v => G.degree v = 2)
+  let three := Finset.univ.filter (fun v => G.degree v = 3)
+  have hLocal (v : Fin n) : degreeFourRatio (G.degree v) =
+      (15/16 : ℚ) * (if G.degree v = 3 then 14/15 else 1) *
+        (if G.degree v = 2 then 4/5 else 1) := by
+    have hMin := half_degree_at_least_two hn G hHalf v
+    have hD := hMax v
+    generalize G.degree v = d at *
+    interval_cases d <;> norm_num [degreeFourRatio]
+  have hProd : (∏ v : Fin n, degreeFourRatio (G.degree v)) =
+      (15/16 : ℚ)^n * (14/15)^three.card * (4/5)^two.card := by
+    simp_rw [hLocal]
+    rw [Finset.prod_mul_distrib,Finset.prod_mul_distrib,Finset.prod_const,
+      Finset.card_univ,Fintype.card_fin]
+    rw [Finset.prod_ite,Finset.prod_ite]
+    simp [two,three,Finset.prod_const,div_pow]
+  have h := quartic_matching_ratio hn G hHalf hMax M hAdj hDisj
+  rw [hProd] at h
+  calc
+    _ ≤ (14/15 : ℚ)^M.card * ((15/16)^n * (14/15)^three.card * (4/5)^two.card) := h
+    _ = _ := by rw [pow_add]; ring
+
+#print axioms quartic_half_matching_ratio_by_degree_counts
+
+theorem quartic_half_matching_ratio_by_matched_profiles {n : ℕ} (hn : 2 < n)
+    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (hHalf : weissHalf G)
+    (hMax : ∀ v, G.degree v ≤ 4) (M : Finset (Fin n × Fin n))
+    (hAdj : ∀ p ∈ M, G.Adj p.1 p.2)
+    (hDisj : Set.PairwiseDisjoint (↑M : Set (Fin n × Fin n))
+      (fun p => ({p.1,p.2} : Finset (Fin n)))) :
+    let two := Finset.univ.filter (fun v => G.degree v = 2)
+    let three := Finset.univ.filter (fun v => G.degree v = 3)
+    let used := M.biUnion fun p => ({p.1,p.2} : Finset (Fin n))
+    (1/4 : ℚ) ≤ (15/16)^n * (14/15)^(M.card+three.card) * (4/5)^two.card *
+      (6/7)^(used ∩ two).card * (24/25)^(used ∩ three).card := by
+  classical
+  let two := Finset.univ.filter (fun v => G.degree v = 2)
+  let three := Finset.univ.filter (fun v => G.degree v = 3)
+  let used := M.biUnion fun p => ({p.1,p.2} : Finset (Fin n))
+  let R := (Finset.univ : Finset (Fin n)) \ used
+  let adjFactor (v : Fin n) : ℚ := (if G.degree v = 2 then 6/7 else 1) *
+    (if G.degree v = 3 then 24/25 else 1)
+  let single (v : Fin n) : ℚ := ((2^G.degree v-1 : ℕ) : ℚ)/2^G.degree v
+  let pair (p : Fin n × Fin n) : ℚ :=
+    ((mergeCoverSquaredBound (G.degree p.1-1) (G.degree p.2-1)-1 : ℕ) : ℚ) /
+      (2^G.degree p.1 * 2^G.degree p.2)
+  have hLocal (p : Fin n × Fin n) :
+      pair p ≤ (14/15)*single p.1*single p.2*adjFactor p.1*adjFactor p.2 := by
+    have ha := half_degree_at_least_two hn G hHalf p.1
+    have hb := half_degree_at_least_two hn G hHalf p.2
+    have hA := hMax p.1
+    have hB := hMax p.2
+    dsimp only [pair,single,adjFactor]
+    generalize G.degree p.1 = a at *
+    generalize G.degree p.2 = b at *
+    interval_cases a <;> interval_cases b <;> norm_num [mergeCoverSquaredBound]
+  have hPairNonneg (p : Fin n × Fin n) : 0 ≤ pair p := by unfold pair; positivity
+  have hPair (f : Fin n → ℚ) :
+      (∏ p ∈ M, f p.1 * f p.2) = ∏ v ∈ used, f v := by
+    unfold used
+    rw [Finset.prod_biUnion hDisj]
+    exact Finset.prod_congr rfl (fun p hp => (Finset.prod_pair (G.ne_of_adj (hAdj p hp))).symm)
+  have hUsed : Disjoint used R := Finset.disjoint_left.mpr (fun _ h₁ h₂ => (Finset.mem_sdiff.mp h₂).2 h₁)
+  have hAll : used ∪ R = Finset.univ := by
+    rw [Finset.union_comm]
+    exact Finset.sdiff_union_of_subset (Finset.subset_univ _)
+  have hUpper : (∏ p ∈ M, pair p) * (∏ v ∈ R, single v) ≤
+      (14/15)^M.card * (∏ v : Fin n, single v) * ∏ v ∈ used, adjFactor v := by
+    calc
+      _ ≤ (∏ p ∈ M, (14/15)*single p.1*single p.2*adjFactor p.1*adjFactor p.2) *
+          ∏ v ∈ R, single v :=
+        mul_le_mul_of_nonneg_right (Finset.prod_le_prod₀ (fun p _ => hPairNonneg p)
+          (fun p _ => hLocal p)) (by unfold single; positivity)
+      _ = (∏ p ∈ M, (14/15)*(single p.1*single p.2)*(adjFactor p.1*adjFactor p.2)) *
+          ∏ v ∈ R, single v := by
+        congr 1
+        exact Finset.prod_congr rfl (fun p _ => by ring)
+      _ = _ := by
+        rw [Finset.prod_mul_distrib,Finset.prod_mul_distrib,Finset.prod_const,hPair single,
+          hPair adjFactor,← hAll,Finset.prod_union hUsed]
+        ring
+  have hNormSingle : (∏ v : Fin n, single v) =
+      (15/16 : ℚ)^n * (14/15)^three.card * (4/5)^two.card := by
+    have hD (v : Fin n) : single v = (15/16 : ℚ) * (if G.degree v = 3 then 14/15 else 1) *
+        (if G.degree v = 2 then 4/5 else 1) := by
+      have hMin := half_degree_at_least_two hn G hHalf v
+      have hD := hMax v
+      unfold single
+      generalize G.degree v = d at *
+      interval_cases d <;> norm_num
+    simp_rw [hD]
+    rw [Finset.prod_mul_distrib,Finset.prod_mul_distrib,Finset.prod_const,
+      Finset.card_univ,Fintype.card_fin,Finset.prod_ite,Finset.prod_ite]
+    simp [two,three,Finset.prod_const,div_pow]
+  have hNormAdj : (∏ v ∈ used, adjFactor v) =
+      (6/7 : ℚ)^(used ∩ two).card * (24/25)^(used ∩ three).card := by
+    unfold adjFactor
+    rw [Finset.prod_mul_distrib,Finset.prod_ite,Finset.prod_ite]
+    have h₂ : used.filter (fun v => G.degree v = 2) = used ∩ two := by ext v; simp [two]
+    have h₃ : used.filter (fun v => G.degree v = 3) = used ∩ three := by ext v; simp [three]
+    simp only [h₂,h₃,Finset.prod_const,one_pow,mul_one]
+  have hScore : (1/4 : ℚ) ≤ (∏ p ∈ M, pair p) * (∏ v ∈ R, single v) := by
+    let C := connectedCount G.edgeFinset
+    let P (p : Fin n × Fin n) := mergeCoverSquaredBound (G.degree p.1-1) (G.degree p.2-1)-1
+    let X := (∏ p ∈ M, P p) * ∏ v ∈ R, (2^G.degree v-1)
+    let D := ∑ v : Fin n, G.degree v
+    have hGraph : graph G.edgeFinset = G := by
+      rw [graph,SimpleGraph.coe_edgeFinset,SimpleGraph.fromEdgeSet_edgeSet]
+    have hHalf' := (half_iff G.edgeFinset (fun _ he => G.not_isDiag_of_mem_edgeFinset he)).mpr
+      (hGraph.symm ▸ hHalf)
+    rw [half,decide_eq_true_eq] at hHalf'
+    change 2*C = 2^G.edgeFinset.card at hHalf'
+    have hScale : 2^D = 4*C^2 := by
+      unfold D
+      rw [G.sum_degrees_eq_twice_card_edges,Nat.mul_comm 2 G.edgeFinset.card,pow_mul,← hHalf']
+      ring
+    have hSup : C^2 ≤ X := connected_count_sq_le_matching_boundary_product hn G M hAdj hDisj
+    have hCast : (C : ℚ)^2 ≤ (X : ℚ) := by exact_mod_cast hSup
+    have hNorm : (∏ p ∈ M, pair p)*(∏ v ∈ R, single v) = (X : ℚ)/(2:ℚ)^D := by
+      unfold pair single X
+      rw [Finset.prod_div_distrib,Finset.prod_div_distrib,div_mul_div_comm]
+      push_cast
+      rw [hPair (fun v => (2:ℚ)^G.degree v),← Finset.prod_union hUsed,hAll,Finset.prod_pow_eq_pow_sum]
+    rw [hNorm,le_div_iff₀ (by positivity)]
+    have hScaleQ : (2 : ℚ)^D = 4*(C : ℚ)^2 := by exact_mod_cast hScale
+    rw [hScaleQ]
+    nlinarith
+  have h := hScore.trans hUpper
+  rw [hNormSingle,hNormAdj] at h
+  calc
+    _ ≤ (14/15 : ℚ)^M.card * ((15/16)^n * (14/15)^three.card * (4/5)^two.card) *
+        ((6/7)^(used ∩ two).card * (24/25)^(used ∩ three).card) := h
+    _ = _ := by rw [pow_add]; ring
+
+#print axioms quartic_half_matching_ratio_by_matched_profiles
+
 end WeissExecutableCount
