@@ -12,11 +12,14 @@ printf 'Replay directory %s\n' "$scratch"
 cp "$topic/lean/targets/proposition/Target.lean" "$scratch/"
 cp "$topic/docs/research/weiss-half-census/WeissCensusBasics.lean" \
   "$topic/docs/research/weiss-half-census/WeissExecutableCount.lean" "$scratch/"
-cp "$source_dir/WeissEdgeCoverBound.lean" "$source_dir/WeissHalfEdgeCover.lean" "$scratch/"
+cp "$source_dir/WeissEdgeCoverBound.lean" "$source_dir/WeissHalfEdgeCover.lean" \
+  "$source_dir/WeissEdgeCoverMerge.lean" "$source_dir/WeissSubcubicTenReduction.lean" \
+  "$source_dir/WeissNoSubcubicTen.lean" "$scratch/"
 cd "$scratch"
 LC_ALL=C shasum -a 256 -c "$source_dir/inputs.sha256"
 export LEAN_PATH="$scratch${LEAN_PATH:+:$LEAN_PATH}"
-for module in Target WeissCensusBasics WeissExecutableCount WeissEdgeCoverBound WeissHalfEdgeCover; do
+for module in Target WeissCensusBasics WeissExecutableCount WeissEdgeCoverBound WeissHalfEdgeCover \
+  WeissEdgeCoverMerge WeissSubcubicTenReduction WeissNoSubcubicTen; do
   printf 'Compile %s\n' "$module"
   lean --trust=0 -j1 -DmaxHeartbeats=1800000 -DmaxRecDepth=4096 \
     -DwarningAsError=true -o "$module.olean" "$module.lean"
